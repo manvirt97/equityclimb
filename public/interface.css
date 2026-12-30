@@ -1,0 +1,72 @@
+/* Screen UI only. Preserve native theme colors, print and exported content. */
+@media screen {
+  :root {
+    --ui-unit: 8px;
+    --ui-gap: calc(2 * var(--ui-unit));
+    --ui-pad: calc(3 * var(--ui-unit));
+    --ui-meta: 12px;
+    --ui-copy: 16px;
+    --ui-section: 20px;
+    --ui-title: clamp(28px,3vw,40px);
+    --ui-light: radial-gradient(ellipse 68% 480px at 4% 0%, #b7894320, transparent 92%),
+                radial-gradient(ellipse 60% 560px at 98% 8%, #4275941c, transparent 94%);
+  }
+  body { --ui-pane: var(--surface,#fff); }
+  html body, body .app {
+    background-image: var(--ui-light);
+    background-repeat: no-repeat;
+  }
+  body :is(.grid,.ec16-control-grid,.ec16-intro-grid,.fields) { gap: var(--ui-gap); }
+  body :is(.card,.ec1611-rate-card,.panel) {
+    border-radius: var(--ui-gap);
+    box-shadow: inset 0 1px 0 #ffffff29, 0 2px 4px #17233606, 0 8px 24px #1723360b;
+  }
+  body :is(.ec16-label,.ec14-nav-heading,.eyebrow,.chart-label,.kpi small,.kpi .l,.kpi .h) {
+    font-size: var(--ui-meta) !important;
+    line-height: 1.45;
+  }
+  body :is(.ec16-page-head p,.lead,.ec16-education p,.card p,.ec16-control input) { font-size: var(--ui-copy); line-height: 1.5; }
+  body :is(.card h2,.panel h2,.kpi strong,.kpi .v,.ec1611-rate-card strong) { font-size: var(--ui-section) !important; line-height: 1.22; }
+  body :is(h1,.ec16-hero-number) {
+    font-size: var(--ui-title) !important;
+    line-height: 1.14;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  body :is(.btn:not(.ghost),.button:not(.alt)):not(:disabled) {
+    box-shadow: inset 0 1px 0 #ffffff36, 0 4px 12px #42759426;
+  }
+  body :is(.side,.tabbar,.top,body:not(:has(#view)) .panel) {
+    border-color: color-mix(in srgb, currentColor 12%, transparent);
+    box-shadow: inset 0 1px 0 #ffffff35, 0 8px 32px #1222360d;
+  }
+  /* Keep the original solid fills on browsers without backdrop filtering. */
+  @supports (background: color-mix(in srgb, white, black)) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    @media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+      body :is(.side,.tabbar,.top,body:not(:has(#view)) .panel) {
+        background-color: color-mix(in srgb, var(--ui-pane) 90%, transparent);
+        -webkit-backdrop-filter: blur(16px) saturate(115%);
+        backdrop-filter: blur(16px) saturate(115%);
+      }
+    }
+  }
+  @media (max-width: 700px) {
+    :root { --ui-pad: var(--ui-gap); }
+    body :is(input,select,textarea) { font-size: 16px; }
+  }
+  @media (forced-colors: active) {
+    body :is(.card,.ec1611-rate-card,.panel,.side,.tabbar,.top,body:not(:has(#view)) .panel) { box-shadow: none; outline: 1px solid CanvasText; }
+  }
+}
+@media screen {
+  #view .card:not(.flat):not(.table-wrap), .ec1611-rates .ec1611-rate-card { padding: var(--ui-pad); }
+  #view .ec16-page-head { margin-bottom: var(--ui-gap); }
+  #view .ec16-actions { gap: var(--ui-unit); }
+  #view .ec16-hero-number { font-variant-numeric: tabular-nums; }
+}
+@media screen {
+  #view .kpi .v { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  #view .kpi .l { margin-bottom: var(--ui-unit); }
+  #view .ec14-nav-item { gap: var(--ui-unit); }
+}
