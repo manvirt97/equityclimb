@@ -1,5 +1,5 @@
 {
-  "version": "16.13.1",
-  "released": "2026-11-06",
-  "changes": "Fix iPhone mortgage opt-in checkbox overflowing the viewport. No changes to mortgage rates, calculations, saved data, sign-in, or permissions."
+  "version": "16.13.2",
+  "released": "2026-12-30",
+  "changes": "Updated dashboard, market cards, typography and mobile navigation. Saved data stays on your device."
 }

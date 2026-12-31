@@ -5,7 +5,8 @@ import vm from 'node:vm';
 const read=n=>readFileSync(new URL('../public/'+n,import.meta.url),'utf8');
 const updater=read('ec-pwa-update.js'),sw=read('sw.js'),index=read('index.html'),headers=read('_headers'),release=JSON.parse(read('release.json'));
 test('iPhone updater is bootstrapped ahead of the app and installs network revalidation',()=>{
- assert.ok(index.indexOf('ec-pwa-update.js?v=16.13.0')<index.indexOf('app.js?v=16.10'));
+ const pos=index.indexOf('ec-pwa-update.js?v='+release.version);
+ assert.ok(pos>=0 && pos<index.indexOf('app.js?v=16.10'));
  assert.match(read('app.js'),/serviceWorker\.register\('sw\.js',\{updateViaCache:'none'\}\)/);
  assert.match(updater,/navSW\.register\(SW,\{updateViaCache:'none'\}\)/);
  assert.match(updater,/addEventListener\('visibilitychange'/);
@@ -13,7 +14,7 @@ test('iPhone updater is bootstrapped ahead of the app and installs network reval
  assert.match(updater,/addEventListener\('online'/);
 });
 test('PWA install must have a working shell; updates do not clear localStorage or account data',()=>{
- assert.equal(release.version,'16.13.0');
+ assert.equal(release.version,'16.13.2');
  assert.match(sw,/await cache\.add\(new Request\('\.\/index\.html',\{cache:'no-store'\}\)\)/);
  assert.match(sw,/name\.startsWith\('eq-'\)/);
  assert.doesNotMatch(updater+sw,/localStorage\.(clear|removeItem)|indexedDB\.deleteDatabase/);
@@ -69,4 +70,11 @@ test('PWA version checks do not modify the existing Home or Shortlist renderers'
  assert.match(read('ec-v16-5.js'),/ONLY|Only the Real Estate shortlist|shortlist is enhanced/i);
  assert.ok(index.includes('ec-v16-5.js?v=16.5'));
  assert.match(read('ec-pwa-update.css'),/safe-area-inset-bottom/);
+});
+
+test('Home shows the active build and its design is available offline',()=>{
+ assert.ok(index.includes('/interface.css?v='+release.version+'"'));
+ assert.ok(sw.includes("'./interface.css'"));
+ assert.ok(read('ec-v16-1.js').includes('window.ECPWA?.getVersion?.()'));
+ assert.ok(read('interface.css').includes('#view .ec161-hero-metrics'));
 });

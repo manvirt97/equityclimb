@@ -70,3 +70,46 @@
   #view .kpi .l { margin-bottom: var(--ui-unit); }
   #view .ec14-nav-item { gap: var(--ui-unit); }
 }
+
+/* Home screen: keep the headline and actual balances legible on narrow phones. */
+@media screen {
+  #view .ec161-hero {
+    background: radial-gradient(ellipse at 92% 0%, #286961 0%, transparent 64%),
+      radial-gradient(ellipse at 0% 110%, #203f64, transparent 76%), #102438;
+    margin-block: var(--ui-gap) var(--ui-pad);
+  }
+  #view .ec161-hero-content { padding: 32px; min-width: 0; }
+  #view .ec161-hero h2 { font-size: var(--ui-title); margin-block: var(--ui-gap); }
+  #view .ec161-hero-metrics { gap: var(--ui-gap); align-items: stretch; }
+  #view .ec161-hero-metrics > div:not(.ec161-hero-sep) {
+    min-width: 0; max-width: 100%; padding: var(--ui-gap);
+    border: 1px solid #ffffff36; border-radius: var(--ui-gap);
+    background: #16384c; box-shadow: inset 0 1px 0 #ffffff14;
+  }
+  #view .ec161-hero-sep { display: none; }
+  #view .ec161-hero-metrics strong {
+    font-size: var(--ui-title); font-variant-numeric: tabular-nums;
+    margin-block: var(--ui-unit); line-height: 1.15;
+  }
+  #view .ec161-hero-metrics :is(small,span) { font-size: var(--ui-meta); color: #dbe9ef; }
+  #view .ec161-hero-actions { gap: var(--ui-unit); margin-top: var(--ui-gap); }
+  #view .ec161-version { font-size: var(--ui-meta); margin-left: 0; letter-spacing: .04em; }
+  #view .ec1611-rates { gap: var(--ui-gap); }
+  #view .ec1611-rate-number { font-size: var(--ui-title); font-variant-numeric: tabular-nums; }
+  #view .ec1611-rate-name { font-size: var(--ui-copy); }
+}
+@media screen and (max-width: 640px) {
+  #view .ec161-hero-content { padding: var(--ui-gap); }
+  #view .ec161-hero-metrics { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--ui-unit); }
+  #view .ec161-hero-actions > * { max-width: 100%; white-space: normal; }
+}
+@supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+  @media screen and (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+    #view .ec161-hero-metrics > div:not(.ec161-hero-sep) {
+      background: #ffffff10;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    #tabbar.tabbar { background-color: color-mix(in srgb, var(--surface) 92%, transparent) !important; }
+  }
+}
