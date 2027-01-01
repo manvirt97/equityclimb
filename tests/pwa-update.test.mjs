@@ -14,7 +14,7 @@ test('iPhone updater is bootstrapped ahead of the app and installs network reval
  assert.match(updater,/addEventListener\('online'/);
 });
 test('PWA install must have a working shell; updates do not clear localStorage or account data',()=>{
- assert.equal(release.version,'16.13.2');
+ assert.equal(release.version,'17.0.0');
  assert.match(sw,/await cache\.add\(new Request\('\.\/index\.html',\{cache:'no-store'\}\)\)/);
  assert.match(sw,/name\.startsWith\('eq-'\)/);
  assert.doesNotMatch(updater+sw,/localStorage\.(clear|removeItem)|indexedDB\.deleteDatabase/);
@@ -51,7 +51,7 @@ test('phone update prompt can refresh the page without deleting or renaming save
  const window={setInterval:()=>{},addEventListener(name,cb){events[name]=cb;}};
  const storage={setItem:(k,v)=>writes.push([k,v]),getItem:()=>null};
  vm.runInNewContext(updater,{window,document,navigator:{serviceWorker:swClient,onLine:true},location,
-    sessionStorage:storage,fetch:async url=>{fetched.push(url);return {ok:true,json:async()=>({version:'16.14.0'})};},
+    sessionStorage:storage,fetch:async url=>{fetched.push(url);return {ok:true,json:async()=>({version:'17.1.0'})};},
     URL,Date,Error,Number,String,Math,Promise,console});
  await new Promise(resolve=>setImmediate(resolve));
  assert.ok(fetched.some(s=>s.includes('/release.json')));
@@ -61,7 +61,7 @@ test('phone update prompt can refresh the page without deleting or renaming save
  assert.equal(replaced.length,0,'financial inputs must not disappear via unsolicited reload');
  notice.children[1].listeners.click();
  assert.equal(replaced.length,1);
- assert.match(replaced[0],/ec_build=16\.14\.0/);
+ assert.match(replaced[0],/ec_build=17\.1\.0/);
  assert.match(replaced[0],/#market$/);
  assert.deepEqual(writes.map(([k])=>k),['ec_update_requested']);
 });
