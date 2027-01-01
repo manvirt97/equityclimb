@@ -358,7 +358,7 @@
  // The visible app has a v14 sidebar and v16 mobile More menu, not the v1 NAV.
  // Those real navigation registries are updated in ec-v14.js and ec-v16.js.
  // Also surface a direct entry point inside Home and the existing Real Estate page.
- const intelligenceEntry = '<section class="card ec-ci-entry" aria-label="Calgary Market Intelligence"><div><span class="ec-ci-entry-kicker">CALGARY · NEW IN V17</span><h2>Market Intelligence</h2><p>Explore 10 years of Calgary prices, community maps, supply forecasts and investment analysis.</p></div><button class="btn ec-ci-entry-button" type="button" onclick="go(\\'intelligence\\')">Open Market Intelligence →</button></section>';
+ const intelligenceEntry = `<section class="card ec-ci-entry" aria-label="Calgary Market Intelligence"><div><span class="ec-ci-entry-kicker">CALGARY · NEW IN V17</span><h2>Market Intelligence</h2><p>Explore 10 years of Calgary prices, community maps, supply forecasts and investment analysis.</p></div><button class="btn ec-ci-entry-button" type="button" onclick="go('intelligence')">Open Market Intelligence →</button></section>`;
  const withEntry = (html) => {
    if (typeof html !== 'string' || html.includes('ec-ci-entry')) return html;
    return html.includes('</h1>') ? html.replace('</h1>', '</h1>' + intelligenceEntry) : html + intelligenceEntry;
