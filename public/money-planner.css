@@ -17,10 +17,36 @@
 #mp :is(p,small,label,strong){color:inherit}
 #mp p{margin:8px 0 14px;font-size:14px}
 #mp small{display:block;font-size:13px;line-height:1.5;opacity:.83;margin:5px 0}
-#mp form{display:grid;gap:12px;margin:8px 0 14px}
+#mp form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:8px 0 14px}
+#mp form label{margin:0}
 #mp label{font:500 14px var(--sans);display:block;min-width:0}
 #mp :is(input,select){box-sizing:border-box;display:block;min-width:0;width:100%;height:44px;margin:5px 0 0;border-radius:10px;background:var(--surface2);color:var(--ink);font:16px var(--sans);padding:0 10px;border:1px solid var(--line2);text-align:left}
 #mp svg,#mp progress{display:block;width:100%;height:auto;accent-color:var(--accent)}
 #mp progress{height:9px}
 #mp .mp-item{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
 @media(max-width:760px){#mp .mp-grid{grid-template-columns:1fr}#mp .mp-tabs{gap:5px}#mp button{padding:10px 11px}#mp .mp-tabs button{flex:auto}}
+/* Keep native date pickers within the same column as the balance and submit button. */
+#mp form :is(input,select,button){box-sizing:border-box;min-width:0;max-width:100%;width:100%}
+#mp form button{min-height:44px}
+#mp form input[type=date]{
+  -webkit-appearance:none;
+  appearance:none;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  min-inline-size:0;
+  max-inline-size:100%;
+  height:44px;
+  line-height:normal;
+  text-align:left;
+}
+#mp form input[type=date]::-webkit-date-and-time-value{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  margin:0;
+  height:100%;
+  text-align:left;
+}
+#mp form input[type=date]::-webkit-datetime-edit{padding:0}
+[data-theme=dark] #mp input[type=date]{color-scheme:dark}
