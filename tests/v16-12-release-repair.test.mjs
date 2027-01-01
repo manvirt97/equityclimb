@@ -31,7 +31,7 @@ test('PWA release and updater versions agree across source, page and worker', ()
   assert.equal(match[1], release.version);
   assert.ok(index.includes('ec-pwa-update.js?v=' + release.version));
   assert.ok(index.includes('ec-install.js?v=' + release.version));
-  assert.match(sw, /eq-v16-13-install-ready/);
+  assert.match(sw, /eq-v17-0-intelligence/);
   assert.ok(sw.includes("version:'" + release.version + "'"));
 });
 
@@ -77,7 +77,7 @@ test('PWA never prompts again for the already-installed build or a late old-work
   assert.equal(elements.has('ec-update-notice'), false, 'controller switch to same build is not an update');
   assert.equal(navigations.length, 0, 'no automatic navigation');
   assert.equal(writes.length, 0, 'no unapproved storage changes');
-  serverVersion = '16.14.0';
+  serverVersion = '17.1.0';
   await window.ECPWA.check();
   assert.equal(elements.has('ec-update-notice'), true, 'a truly newer version should still be offered');
 });

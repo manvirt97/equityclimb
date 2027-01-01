@@ -25,5 +25,7 @@ jobs:
           node-version: '22'
       - name: Regression tests
         run: npm test
+      - name: Reproduce Calgary 70-month forward backtest
+        run: node scripts/backtest-calgary.mjs --verify
       - name: JavaScript syntax checks
         run: npm run syntax

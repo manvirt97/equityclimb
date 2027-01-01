@@ -1,1 +1,7 @@
-{"version":"16.14.1","released":"2026-12-31","changes":"Aligned payday and bill date fields and tightened Money planner form spacing on phones."}
+{
+  "version": "17.0.0",
+  "released": "2026-12-31",
+  "changes": "Aligned payday and bill date fields and tightened Money planner form spacing on phones.",
+  "updated": "2027-01-01",
+  "notes": "Calgary Real Estate Intelligence: source-dated history, district segments, forecast, verified boundary-map fallback, financing calculator, MLS CSV import"
+}

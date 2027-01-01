@@ -1,0 +1,534 @@
+{
+  "title": "Calgary Residential Market Intelligence — Verified Baseline",
+  "asOf": "2027-01-01",
+  "lastOfficialMonth": "2026-11",
+  "city": {
+    "benchmark": 559500,
+    "sales": 1339,
+    "newListings": 2063,
+    "active": 5390,
+    "monthsSupply": 4.03,
+    "daysOnMarket": 47,
+    "salesNewListingsPct": 64.91,
+    "type": "total residential",
+    "market": "balanced, segmented",
+    "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+  },
+  "propertyTypes": [
+    {
+      "type": "detached",
+      "benchmark": 728600,
+      "sales": 716,
+      "newListings": 977,
+      "inventory": 2368,
+      "monthsSupply": 3.31,
+      "yoyPct": -0.04,
+      "daysOnMarket": 44
+    },
+    {
+      "type": "semi",
+      "benchmark": 656800,
+      "sales": 137,
+      "newListings": 212,
+      "inventory": 541,
+      "monthsSupply": 3.95,
+      "yoyPct": 1.03,
+      "daysOnMarket": 46
+    },
+    {
+      "type": "row",
+      "benchmark": 408000,
+      "sales": 220,
+      "newListings": 372,
+      "inventory": 958,
+      "monthsSupply": 4.35,
+      "yoyPct": -4.9,
+      "daysOnMarket": 52
+    },
+    {
+      "type": "apartment",
+      "benchmark": 283400,
+      "sales": 266,
+      "newListings": 502,
+      "inventory": 1523,
+      "monthsSupply": 5.73,
+      "yoyPct": -8.05,
+      "daysOnMarket": 52
+    }
+  ],
+  "districts": [
+    {
+      "district": "City Centre",
+      "type": "detached",
+      "benchmark": 990700,
+      "yoyPct": 4.68,
+      "monthsSupply": 3.84,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "City Centre",
+      "type": "semi",
+      "benchmark": 965300,
+      "yoyPct": 3.11,
+      "monthsSupply": 3.94,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "City Centre",
+      "type": "row",
+      "benchmark": 550200,
+      "yoyPct": -4.43,
+      "monthsSupply": 5.5,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "City Centre",
+      "type": "apartment",
+      "benchmark": 286900,
+      "yoyPct": -8.43,
+      "monthsSupply": 7.09,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "North",
+      "type": "detached",
+      "benchmark": 630900,
+      "yoyPct": -2.73,
+      "monthsSupply": 3.81,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "North",
+      "type": "semi",
+      "benchmark": 509200,
+      "yoyPct": -1.79,
+      "monthsSupply": 5,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "North",
+      "type": "row",
+      "benchmark": 384000,
+      "yoyPct": -5.44,
+      "monthsSupply": 3.38,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "North",
+      "type": "apartment",
+      "benchmark": 293600,
+      "yoyPct": -6.94,
+      "monthsSupply": 4.88,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "Northeast",
+      "type": "detached",
+      "benchmark": 543100,
+      "yoyPct": -7.11,
+      "monthsSupply": 4.73,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "Northeast",
+      "type": "semi",
+      "benchmark": 436200,
+      "yoyPct": -6.17,
+      "monthsSupply": 5.92,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "Northeast",
+      "type": "row",
+      "benchmark": 346700,
+      "yoyPct": -6.8,
+      "monthsSupply": 6,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "Northeast",
+      "type": "apartment",
+      "benchmark": 246900,
+      "yoyPct": -10.67,
+      "monthsSupply": 8.15,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "Northwest",
+      "type": "detached",
+      "benchmark": 762100,
+      "yoyPct": -0.43,
+      "monthsSupply": 2.62,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "Northwest",
+      "type": "semi",
+      "benchmark": 666700,
+      "yoyPct": 1.46,
+      "monthsSupply": 1.96,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "Northwest",
+      "type": "row",
+      "benchmark": 405000,
+      "yoyPct": -5.04,
+      "monthsSupply": 3.93,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "Northwest",
+      "type": "apartment",
+      "benchmark": 279100,
+      "yoyPct": -6.75,
+      "monthsSupply": 5.74,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "West",
+      "type": "detached",
+      "benchmark": 985600,
+      "yoyPct": 4.84,
+      "monthsSupply": 2.43,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "West",
+      "type": "semi",
+      "benchmark": 758100,
+      "yoyPct": -1.3,
+      "monthsSupply": 1.63,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "West",
+      "type": "row",
+      "benchmark": 431400,
+      "yoyPct": -6.01,
+      "monthsSupply": 5.42,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "West",
+      "type": "apartment",
+      "benchmark": 314200,
+      "yoyPct": -5.93,
+      "monthsSupply": 3.97,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "South",
+      "type": "detached",
+      "benchmark": 699100,
+      "yoyPct": -0.04,
+      "monthsSupply": 2.95,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "South",
+      "type": "semi",
+      "benchmark": 505100,
+      "yoyPct": -1.92,
+      "monthsSupply": 5.29,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "South",
+      "type": "row",
+      "benchmark": 379900,
+      "yoyPct": -3.48,
+      "monthsSupply": 3.25,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "South",
+      "type": "apartment",
+      "benchmark": 260600,
+      "yoyPct": -10.01,
+      "monthsSupply": 3.84,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "Southeast",
+      "type": "detached",
+      "benchmark": 674900,
+      "yoyPct": -1.92,
+      "monthsSupply": 3.04,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "Southeast",
+      "type": "semi",
+      "benchmark": 499900,
+      "yoyPct": -1.17,
+      "monthsSupply": 6.45,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "Southeast",
+      "type": "row",
+      "benchmark": 410300,
+      "yoyPct": -5.13,
+      "monthsSupply": 4.5,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "Southeast",
+      "type": "apartment",
+      "benchmark": 300000,
+      "yoyPct": -8.87,
+      "monthsSupply": 4.94,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "East",
+      "type": "detached",
+      "benchmark": 466400,
+      "yoyPct": -7.81,
+      "monthsSupply": 3.3,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "East",
+      "type": "semi",
+      "benchmark": 366500,
+      "yoyPct": -7,
+      "monthsSupply": 7.5,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "East",
+      "type": "row",
+      "benchmark": 267600,
+      "yoyPct": -11.57,
+      "monthsSupply": 5.71,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    },
+    {
+      "district": "East",
+      "type": "apartment",
+      "benchmark": 203000,
+      "yoyPct": -11.93,
+      "monthsSupply": 9.25,
+      "date": "2026-11",
+      "scope": "CREB district/segment (not individual community)",
+      "confidence": "high",
+      "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf"
+    }
+  ],
+  "economy": {
+    "rentalVacancyPct": 6.6,
+    "rentalVacancySurveyYear": 2026,
+    "purposeBuiltRentalSource": "https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres",
+    "bankOfCanadaPolicyRatePct": 2.75,
+    "policyRateEffective": "2026-12-09",
+    "rateSource": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+    "populationGrowthForecastPct": {
+      "2027": 1.6,
+      "2028": 1.6
+    },
+    "populationSource": "https://www.calgary.ca/research/economic-outlook.html",
+    "greenLineFirstPhaseTarget": 2031,
+    "greenLineSource": "https://www.calgary.ca/green-line.html"
+  },
+  "scenarios": [
+    {
+      "id": "bear",
+      "probabilityPct": 25,
+      "priceChange2027Pct": -8,
+      "priceChange2028Pct": -3,
+      "rates": "Above 5.5% mortgage rate",
+      "unemployment": "Above 8%",
+      "trigger": "Recession/energy shock and persistent completions"
+    },
+    {
+      "id": "base",
+      "probabilityPct": 55,
+      "priceChange2027Pct": -1,
+      "priceChange2028Pct": 2,
+      "rates": "Roughly 4–5% mortgage rate",
+      "unemployment": "6–7%",
+      "trigger": "High 2027 completions with manageable employment and slowing migration"
+    },
+    {
+      "id": "bull",
+      "probabilityPct": 20,
+      "priceChange2027Pct": 5,
+      "priceChange2028Pct": 4,
+      "rates": "Below ~3.75–4% mortgage rate",
+      "unemployment": "Below 6%",
+      "trigger": "Strong jobs, quicker pipeline contraction, stronger migration"
+    }
+  ],
+  "forecastPolicy": {
+    "model": "scenario judgment; not statistically calibrated",
+    "confidence": "medium city / low community",
+    "forecastAnchor": "2026-11 published CREB total-residential benchmark, NOT projected December close",
+    "totalScenarioProbability": 100,
+    "significantCorrectionDefinition": "10%+ peak-to-trough within 12 months",
+    "significantCorrectionProbabilityThrough2028Pct": [
+      20,
+      25
+    ],
+    "date": "2027-01-01"
+  },
+  "riskTriggers": [
+    {
+      "name": "City months supply",
+      "bear": "Above 5.5 for 3 months",
+      "bull": "Below 2.5 for 3 months",
+      "source": "CREB monthly"
+    },
+    {
+      "name": "Apartment months supply",
+      "bear": "Above 6 with rent declines",
+      "bull": "Below 3.5 for 3 months",
+      "source": "CREB/CMHC"
+    },
+    {
+      "name": "Unemployment",
+      "bear": "Above 8%",
+      "bull": "Below 5.5%",
+      "source": "Statistics Canada"
+    },
+    {
+      "name": "Migration/population",
+      "bear": "Below 1% with high completions",
+      "bull": "Above 2.5%",
+      "source": "City of Calgary/StatCan"
+    },
+    {
+      "name": "Mortgage rates",
+      "bear": "Above 5.5%",
+      "bull": "Below 3.75%",
+      "source": "Bank of Canada, lenders"
+    },
+    {
+      "name": "Energy sector",
+      "bear": "WTI below ~US$50 with cuts/layoffs",
+      "bull": "Sustained capex growth/jobs",
+      "source": "AER/CER"
+    }
+  ],
+  "sourceAudits": [
+    {
+      "source": "CREB",
+      "url": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf",
+      "type": "official",
+      "period": "November 2026"
+    },
+    {
+      "source": "CMHC",
+      "url": "https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres",
+      "type": "official",
+      "period": "2026 survey"
+    },
+    {
+      "source": "Bank of Canada",
+      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+      "type": "official",
+      "period": "December 9 2026"
+    },
+    {
+      "source": "City of Calgary",
+      "url": "https://data.calgary.ca/Base-Maps/Community-Boundaries/ab7m-fwn6",
+      "type": "official",
+      "period": "December 2026 boundaries"
+    }
+  ],
+  "missing": "Current authorized MLS original/final list prices, price reductions, cumulative DOM, relistings, community sold data, live listings, verified community rent/yields and condo reserve fund data are not in public snapshot. Do not impute them."
+}
