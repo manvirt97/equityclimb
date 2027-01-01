@@ -83,3 +83,27 @@ test('source maps, chart, updater and responsive UI are wired',()=>{
  assert.match(css,/@media\(max-width:600px\)/);
  assert.match(read('../functions/api/calgary-communities.js'),/FeatureCollection/);
 });
+
+
+test('existing v14 sidebar, mobile More, and v16 user-pin routes all expose the new page',()=>{
+ const legacy=read('ec-v14.js'),pins=read('ec-v16.js'),back=read('ec-v16-3.js');
+ assert.match(legacy,/\['intelligence','Calgary Market Intelligence'\]/);
+ assert.match(legacy,/intelligence:'map'/);
+ assert.match(pins,/intelligence:\['Calgary Market Intelligence','map'\]/);
+ assert.match(back,/intelligence:'Calgary Market Intelligence'/);
+});
+
+test('current Home and existing Real Estate screens show a usable new-feature entry',()=>{
+ const V={home:()=>'<h1>Dashboard</h1><section>Account overview</section>',
+          homes:()=>'<h1>Real Estate</h1><div>My properties</div>'};
+ const window={},NAV=[['home','Home','home']];
+ vm.runInNewContext(script,{window,V,NAV,location:{hash:''},setTimeout:()=>{},console,Number,Math,String,Array,Intl,Date,JSON,URL});
+ const h=V.home(),p=V.homes();
+ for(const value of [h,p]){
+   assert.match(value,/Market Intelligence/);
+   assert.match(value,/onclick="go\('intelligence'\)"/);
+   assert.equal((value.match(/ec-ci-entry"/g)||[]).length,1);
+ }
+ assert.match(h,/Account overview/);
+ assert.match(p,/My properties/);
+});
