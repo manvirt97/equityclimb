@@ -14,7 +14,7 @@ function hero(m){
  const surplus=hasIncome?money(m.unallocated):'Add your income';
  const changed=hasIncome?(num(m.unallocated)<0?'Review monthly expenses':'Available after planned spending'):'Finish your income profile to calculate cash flow';
  return `<section class="ec161-hero" aria-label="Your financial overview">
-  <div class="ec161-hero-content"><span class="ec161-topline"><span class="ec161-live-dot"></span> YOUR FINANCIAL COMMAND CENTRE <span class="ec161-version">VERSION ${window.ECPWA?.getVersion?.() || '16.13.2'}</span></span>
+  <div class="ec161-hero-content"><span class="ec161-topline"><span class="ec161-live-dot"></span> YOUR FINANCIAL COMMAND CENTRE <span class="ec161-version">VERSION ${window.ECPWA?.getVersion?.() || '16.14.0'}</span></span>
    <h2>See the full picture.<br><em>Make your next move.</em></h2>
    <div class="ec161-hero-metrics"><div class="ec161-networth"><span>YOUR NET WORTH</span><strong>${money(m?.net)}</strong><small>${money(m?.assets)} assets <b>−</b> ${money(m?.liab)} liabilities</small></div>
    <div class="ec161-hero-sep"></div><div class="ec161-hero-cash"><span>MONTHLY CASH FLOW</span><strong>${E(surplus)}</strong><small>${E(changed)}</small></div></div>
@@ -79,7 +79,7 @@ function afterPaint(){
   const el=document.querySelector('#view .ec14-portal-intro');
   if(el&&!el.classList.contains('ec161-real-hero')){
     el.classList.add('ec161-real-hero');
-    el.innerHTML=`<div class="ec161-re-kicker">EQUITYCLIMB REAL ESTATE <span>VERSION ${window.ECPWA?.getVersion?.() || '16.13.2'}</span></div><h2>Find the right home.<br><em>Know what it really costs.</em></h2><p>A personal homebuying workspace built around your own shortlist, your budget and Canadian ownership costs.</p><div class="ec161-re-steps"><span>01 · DISCOVER</span><span>02 · COMPARE</span><span>03 · DECIDE</span></div>`;
+    el.innerHTML=`<div class="ec161-re-kicker">EQUITYCLIMB REAL ESTATE <span>VERSION ${window.ECPWA?.getVersion?.() || '16.14.0'}</span></div><h2>Find the right home.<br><em>Know what it really costs.</em></h2><p>A personal homebuying workspace built around your own shortlist, your budget and Canadian ownership costs.</p><div class="ec161-re-steps"><span>01 · DISCOVER</span><span>02 · COMPARE</span><span>03 · DECIDE</span></div>`;
   }
   if(document.querySelector('#view .ec161-no-feed')){document.querySelector('#view .ec14-location-strip')?.remove();}
   if(S.ec16?.legacyDemoNeedsReview){const lab=document.querySelector('#view .ec13-lab');

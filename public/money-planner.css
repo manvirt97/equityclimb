@@ -1,0 +1,26 @@
+#mp{margin:0 0 28px;color:var(--ink);min-width:0;font-variant-numeric:tabular-nums}
+#mp :is(h2,h3){margin:0;color:inherit;letter-spacing:-.025em}
+#mp h2{font-size:24px}
+#mp h3{font:600 17px var(--sans);margin-bottom:14px}
+#mp .mp-tabs,#mp .mp-row,#mp .mp-item>div:last-child{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#mp .mp-row{justify-content:space-between;padding:9px 0;font-size:14px}
+#mp .mp-tabs{margin:6px 0 16px}
+#mp button{cursor:pointer;font:600 13px var(--sans);padding:10px 14px;border-radius:22px;background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+#mp button:hover{border-color:var(--accent)}
+#mp button[aria-pressed=true],#mp form button{background:var(--ink);color:var(--bg)}
+#mp .mp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+#mp article{min-width:0;background:var(--surface);padding:clamp(16px,2vw,26px);border-radius:21px;border:1px solid var(--line);overflow-wrap:anywhere;box-shadow:var(--shadow)}
+#mp .mp-wide{grid-column:1/-1}
+#mp article.mp-blue{background:radial-gradient(ellipse at 98% 0%,#425cc7,transparent 68%),linear-gradient(140deg,#101936,#203988);color:white}
+#mp article.mp-wine{background:radial-gradient(ellipse at 90% 5%,#a13970,transparent 65%),linear-gradient(145deg,#301632,#602147);color:white}
+#mp b{font-size:clamp(28px,3vw,42px);letter-spacing:-.045em;line-height:1.15;color:inherit}
+#mp :is(p,small,label,strong){color:inherit}
+#mp p{margin:8px 0 14px;font-size:14px}
+#mp small{display:block;font-size:13px;line-height:1.5;opacity:.83;margin:5px 0}
+#mp form{display:grid;gap:12px;margin:8px 0 14px}
+#mp label{font:500 14px var(--sans);display:block;min-width:0}
+#mp :is(input,select){box-sizing:border-box;display:block;min-width:0;width:100%;height:44px;margin:5px 0 0;border-radius:10px;background:var(--surface2);color:var(--ink);font:16px var(--sans);padding:0 10px;border:1px solid var(--line2);text-align:left}
+#mp svg,#mp progress{display:block;width:100%;height:auto;accent-color:var(--accent)}
+#mp progress{height:9px}
+#mp .mp-item{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+@media(max-width:760px){#mp .mp-grid{grid-template-columns:1fr}#mp .mp-tabs{gap:5px}#mp button{padding:10px 11px}#mp .mp-tabs button{flex:auto}}
