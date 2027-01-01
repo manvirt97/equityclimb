@@ -73,8 +73,8 @@ test('partial score refuses to invent the 30 unavailable weight points',()=>{
 });
 
 test('source maps, chart, updater and responsive UI are wired',()=>{
- assert.ok(html.includes('calgary-intelligence.js?v=17.0.0'));
- assert.ok(html.includes('calgary-intelligence.css?v=17.0.0'));
+ assert.ok(html.includes('calgary-intelligence.js?v=17.0.1'));
+ assert.ok(html.includes('calgary-intelligence.css?v=17.0.1'));
  assert.ok(sw.includes('./calgary-intelligence.js'));
  assert.ok(sw.includes('./data/calgary-monthly-2016-2026.json'));
  assert.match(script,/scrollWheelZoom:false/);
