@@ -82,8 +82,9 @@
  C.selectedMetric=()=>{
    if(!C.data)return null;
    const d=C.data;
-   if(C.district==='All')return C.type==='all'?d.city:d.propertyTypes.find(t=>t.type===C.type)||d.city;
-   return d.districts.find(x=>x.district===C.district&&x.type===(C.type==='all'?'detached':C.type))||null;
+   if(C.district==='All')return C.type==='all'?d.city:d.propertyTypes.find(t=>t.type===C.type)||null;
+   if(C.type==='all')return null; // No official CREB district-wide comparable total benchmark in our matrix.
+   return d.districts.find(x=>x.district===C.district&&x.type===C.type)||null;
  };
  C.partialScore=(a)=>{
    if(!a)return null;
@@ -156,20 +157,20 @@
  C.renderCommunities=()=>{
    const names=C.geo?.features||[];
    const filtered=names.filter(f=>(!C.selected||String(f.properties.name).toLowerCase().includes(C.selected.toLowerCase())));
-   const metrics=C.data.districts.filter(x=>(C.district==='All'||x.district===C.district)&&(C.type==='all'||x.type===C.type));
+   const metrics=C.data.districts.filter(x=>(C.district==='All'||x.district===C.district)&&(C.type==='all'||x.type===C.type)&&x.benchmark>=C.minPrice&&x.benchmark<=C.maxPrice);
    const scores=metrics.map(a=>({a,s:C.partialScore(a)})).sort((a,b)=>b.s.subtotal-a.s.subtotal);
    return '<div class="ci-panel"><div class="ci-panel-head"><div><strong>All recognized communities · mapped boundaries</strong><small>City open boundaries (current when fetched), not a licensed MLS dataset</small></div><button class="ci-small-btn" onclick="EquityClimbIntel.loadGeo(true)">Refresh City boundaries</button></div>'
      +'<div class="ci-filter-line"><label>Find a community<input placeholder="Type a community name" value="'+escs(C.selected||'')+'" oninput="EquityClimbIntel.communitySearch(this.value)"></label><span class="ci-muted" id="ci-geometry-count">'+(C.geo?C.geo.features.length+' named geographic polygons loaded':'City boundary data has not been loaded')+'</span></div>'
      +'<div class="ci-map" id="ci-map"><p>Loading official community boundaries…</p></div>'
      +'<p class="ci-footnote">Boundaries are geographical only. The map does <b>not</b> colour communities by invented appreciation, yields, inventory or full 100-point scores. City sector definitions may differ from CREB districts. '+sourcesLink(SRC.city,'Official source / licence')+'.</p>'
-     +'<div class="ci-search-list" id="ci-community-list">'+(names.length?filtered.slice(0,120).map(f=>'<button onclick="EquityClimbIntel.selectCommunity(\''+escs(f.properties.name).replaceAll("'","&#39;")+'\')">'+escs(f.properties.name)+'</button>').join(''):'A live community roster will appear once the City boundary API responds.')+'</div></div>'
+     +'<div class="ci-search-list" id="ci-community-list">'+(names.length?filtered.slice(0,120).map(f=>'<button onclick="EquityClimbIntel.selectCommunity(decodeURIComponent(\''+encodeURIComponent(String(f.properties.name)).replaceAll("'",'%27')+'\'))">'+escs(f.properties.name)+'</button>').join(''):'A live community roster will appear once the City boundary API responds.')+'</div></div>'
      +'<div class="ci-panel"><strong>District/property type comparisons</strong><p class="ci-muted">Verified November 2026 district benchmarks and months of supply. Proxy score is <b>only out of the 70 available weight-points</b>; employment, infrastructure and true rental yields have not been measured per district and cannot honestly be assigned full 100-point scores.</p>'
      +'<div class="ci-tablewrap"><table class="ci-table"><thead><tr><th>CREB district</th><th>Type</th><th>Benchmark</th><th>YoY</th><th>MoS</th><th>Partial score / 70</th></tr></thead><tbody>'
      +scores.map(o=>'<tr><td>'+escs(o.a.district)+'</td><td>'+segmentType[o.a.type]+'</td><td>'+money(o.a.benchmark)+'</td><td class="'+(o.a.yoyPct<0?'ci-negative':'')+'">'+percent(o.a.yoyPct,2)+'</td><td>'+o.a.monthsSupply.toFixed(2)+'</td><td><b>'+o.s.subtotal+' / 70</b> <span class="ci-muted">proxy</span></td></tr>').join('')+'</tbody></table></div>'
      +'<p class="ci-footnote">Scoring: 20 appreciation (relative YoY), 15 supply/demand (MoS), 15 relative price affordability, 10 liquidity proxied by MoS, 10 downside risk proxied by MoS and YoY. Missing 30 points: employment/resilience 10, infrastructure 10, rental yield 10. These are not investment-grade community ranks. Original brief weights are preserved.</p></div>';
  };
- C.communitySearch=x=>{C.selected=x;const e=document.getElementById('ci-community-list');if(!e||!C.geo)return;e.innerHTML=C.geo.features.filter(f=>String(f.properties.name).toLowerCase().includes(x.toLowerCase())).slice(0,120).map(f=>'<button onclick="EquityClimbIntel.selectCommunity(\''+escs(f.properties.name).replaceAll("'","&#39;")+'\')">'+escs(f.properties.name)+'</button>').join('')};
- C.selectCommunity=name=>{C.selected=name;C.communitySearch(name);if(C.map){C.map.eachLayer(l=>{if(l.feature&&l.feature.properties?.name===name){C.map.fitBounds(l.getBounds(),{maxZoom:13});l.openPopup()}})}};
+ C.communitySearch=x=>{C.selected=x;const e=document.getElementById('ci-community-list');if(!e||!C.geo)return;e.innerHTML=C.geo.features.filter(f=>String(f.properties.name).toLowerCase().includes(x.toLowerCase())).slice(0,120).map(f=>'<button onclick="EquityClimbIntel.selectCommunity(decodeURIComponent(\''+encodeURIComponent(String(f.properties.name)).replaceAll("'",'%27')+'\'))">'+escs(f.properties.name)+'</button>').join('')};
+ C.selectCommunity=name=>{C.selected=name;C.communitySearch(name);if(C.geoLayer){C.geoLayer.eachLayer(l=>{if(l.feature&&l.feature.properties?.name===name){C.map.fitBounds(l.getBounds(),{maxZoom:13});l.openPopup()}})}};
  C.loadGeo=async force=>{
    if(C.mapLoading||(!force&&C.geo)){if(C.tab==='communities')C.mountMap();return}
    C.mapLoading=true;
@@ -179,14 +180,14 @@
      const j=await r.json();if(!r.ok||j.type!=='FeatureCollection'||!Array.isArray(j.features)||j.features.length<200)throw Error(j.error||'Invalid boundary response');
      C.geo=j;
      const count=document.getElementById('ci-geometry-count');if(count)count.textContent=j.features.length+' named geographic polygons · '+j.metadata?.source;
-     const e=document.getElementById('ci-community-list');if(e)e.innerHTML=j.features.filter(f=>String(f.properties.classification).toUpperCase().includes('RESIDENTIAL')||String(f.properties.classification).toUpperCase().includes('BUILDING')).sort((a,b)=>a.properties.name.localeCompare(b.properties.name)).slice(0,300).map(f=>'<button onclick="EquityClimbIntel.selectCommunity(\''+escs(f.properties.name).replaceAll("'","&#39;")+'\')">'+escs(f.properties.name)+'</button>').join('');
+     const e=document.getElementById('ci-community-list');if(e)e.innerHTML=j.features.filter(f=>String(f.properties.classification).toUpperCase().includes('RESIDENTIAL')||String(f.properties.classification).toUpperCase().includes('BUILDING')).sort((a,b)=>a.properties.name.localeCompare(b.properties.name)).slice(0,300).map(f=>'<button onclick="EquityClimbIntel.selectCommunity(decodeURIComponent(\''+encodeURIComponent(String(f.properties.name)).replaceAll("'",'%27')+'\'))">'+escs(f.properties.name)+'</button>').join('');
      await C.mountMap();
    }catch(e){if(target)target.innerHTML='<p>Boundary service unavailable: '+escs(e.message)+'. We will not plot made-up community shapes. '+sourcesLink(SRC.city,'Open official boundaries')+'</p>'}
    C.mapLoading=false;
  };
  C.mountMap=async()=>{
    const target=document.getElementById('ci-map');if(!target||!C.geo)return;
-   if(C.map){try{C.map.remove()}catch(_){} C.map=null}
+   if(C.map){try{C.map.remove()}catch(_){} C.map=null;C.geoLayer=null;}
    try{
      if(!window.L){
        if(!document.querySelector('link[data-ci-leaflet]')){
@@ -209,6 +210,7 @@
          l.on('mouseout',()=>l.setStyle({weight:1,fillOpacity:0.17}));
        }
      }).addTo(map);
+     C.geoLayer=layer;
      if(layer.getLayers().length)map.fitBounds(layer.getBounds(),{padding:[12,12]});
      C.map=map;setTimeout(()=>map.invalidateSize(),100);
      if(C.selected)C.selectCommunity(C.selected);
@@ -356,4 +358,5 @@
  if(!NAV.some(x=>x[0]==='intelligence'))NAV.splice(2,0,['intelligence','Real Estate Intel','map']);
  // Existing PWA service worker fetches JS and CSS network-first, so deployed releases refresh normally.
  if(location.hash==='#intelligence')setTimeout(()=>go('intelligence'),0);
+ else setTimeout(()=>{if(typeof S!=='undefined'&&S.profile?.onboarded&&typeof render==='function')render()},0);
 })();
