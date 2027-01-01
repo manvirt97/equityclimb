@@ -31,7 +31,7 @@ test('PWA release and updater versions agree across source, page and worker', ()
   assert.equal(match[1], release.version);
   assert.ok(index.includes('ec-pwa-update.js?v=' + release.version));
   assert.ok(index.includes('ec-install.js?v=' + release.version));
-  assert.match(sw, /eq-v17-0-intelligence/);
+  assert.match(sw, /eq-v17-0-1-navigation/);
   assert.ok(sw.includes("version:'" + release.version + "'"));
 });
 

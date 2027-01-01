@@ -20,7 +20,7 @@
  if(st.localAlerts===undefined)st.localAlerts=true;
  const persist=()=>{try{save();}catch(e){console.warn('Saving preferences unavailable',e);}};
  const MODEL=()=>{try{return typeof window.ECModel==='function'?window.ECModel():null;}catch(_){return null;}};
- const routes={home:['Home','home'],budget:['Budget','wallet'],debt:['Mortgage','debt'],wealth:['Investing','market'],goals:['Goals','goal'],homes:['Real Estate','house'],journey:['Buying guide','check'],learn:['Learn','book'],advisor:['AI Copilot','ai'],areas:['Neighbourhoods','map'],market:['Markets','market'],readiness:['Home readiness','house'],canada:['Canadian toolkit','plan'],report:['My financial report','plan']};
+ const routes={home:['Home','home'],budget:['Budget','wallet'],debt:['Mortgage','debt'],wealth:['Investing','market'],goals:['Goals','goal'],homes:['Real Estate','house'],intelligence:['Calgary Market Intelligence','map'],journey:['Buying guide','check'],learn:['Learn','book'],advisor:['AI Copilot','ai'],areas:['Neighbourhoods','map'],market:['Markets','market'],readiness:['Home readiness','house'],canada:['Canadian toolkit','plan'],report:['My financial report','plan']};
  const provinceCodes={'Alberta':'AB','British Columbia':'BC','Ontario':'ON','Quebec':'QC','Québec':'QC','Manitoba':'MB','Saskatchewan':'SK','Nova Scotia':'NS','New Brunswick':'NB','Newfoundland and Labrador':'NL','Prince Edward Island':'PE','Northwest Territories':'NT','Nunavut':'NU','Yukon':'YT'};
  const getProvince=()=> { const c=String(S.fp?.income?.province||S.profile?.region||'AB');return provinceCodes[c]||c.toUpperCase().slice(0,2); };
  const provGuides={

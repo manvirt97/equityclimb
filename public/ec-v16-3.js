@@ -11,7 +11,7 @@
    state.pins=[...DEFAULT_PINS];
    try{save();}catch(_){}
  }
- const routeLabels={home:'Home',budget:'Budget',debt:'Mortgage',wealth:'Investing',goals:'Goals',homes:'Real Estate',journey:'Buying guide',learn:'Learn',advisor:'AI Copilot',areas:'Neighbourhoods',market:'Markets',readiness:'Home readiness',canada:'Canadian toolkit',report:'Financial report',profile:'Profile',settings:'Settings',more:'More',plan:'Financial planning'};
+ const routeLabels={home:'Home',budget:'Budget',debt:'Mortgage',wealth:'Investing',goals:'Goals',homes:'Real Estate',intelligence:'Calgary Market Intelligence',journey:'Buying guide',learn:'Learn',advisor:'AI Copilot',areas:'Neighbourhoods',market:'Markets',readiness:'Home readiness',canada:'Canadian toolkit',report:'Financial report',profile:'Profile',settings:'Settings',more:'More',plan:'Financial planning'};
  const stack=[];
  const originalGo=window.go;
  const originalRender=window.render;

@@ -1,6 +1,6 @@
 {
   "name": "equityclimb",
-  "version": "17.0.0",
+  "version": "17.0.1",
   "private": true,
   "type": "module",
   "description": "Cloudflare Pages PWA; no production npm build step",
