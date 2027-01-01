@@ -13,13 +13,13 @@ export async function onRequestGet({request}) {
       const res=await fetch(source.url,{headers:{accept:"application/geo+json,application/json"},signal:AbortSignal.timeout(16000),cf:{cacheTtl:86400,cacheEverything:true}});
       if (!res.ok) continue;
       const j=await res.json();
-      const features=(j.features||[]).filter(f=>f?.geometry?.coordinates&&f?.properties?.name);
+      const features=(j.features||[]).filter(f=>f?.geometry?.coordinates&&(f?.properties?.name||f?.properties?.NAME));
       if(j.type!=="FeatureCollection"||features.length<200) continue;
       const normalized=features.map(f=>({
         type:"Feature",
-        id:f.id||f.properties.comm_code||f.properties.COMM_CODE||f.properties.name,
+        id:f.id||f.properties.comm_code||f.properties.COMM_CODE||f.properties.name||f.properties.NAME,
         properties:{
-          name:String(f.properties.name),
+          name:String(f.properties.name||f.properties.NAME),
           code:String(f.properties.comm_code||f.properties.COMM_CODE||""),
           classification:String(f.properties.class||f.properties.CLASS||""),
           sector:String(f.properties.sector||f.properties.SECTOR||"")
