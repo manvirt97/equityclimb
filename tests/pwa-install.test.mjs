@@ -8,11 +8,11 @@ const read = name => readFileSync(new URL('../public/' + name, import.meta.url),
 test('free installation is connected to existing PWA release', () => {
  const html = read('index.html'), sw = read('sw.js'), version = JSON.parse(read('release.json'));
  const manifest = JSON.parse(read('manifest.webmanifest'));
- assert.equal(version.version, '16.13.2');
+ assert.equal(version.version, '17.0.0');
  assert.equal(manifest.display, 'standalone');
  assert.equal(manifest.start_url, './');
- assert.match(html, /ec-install\.js\?v=16\.13\.2/);
- assert.match(html, /ec-install\.css\?v=16\.13\.2/);
+ assert.match(html, /ec-install\.js\?v=17\.0\.0/);
+ assert.match(html, /ec-install\.css\?v=17\.0\.0/);
  assert.ok(html.indexOf('ec-install.js') > html.indexOf('ec-v16-11.js'));
  assert.match(sw, /'\.\/install\.html'/);
  assert.match(sw, /'\.\/ec-install\.js'/);
