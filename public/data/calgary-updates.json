@@ -1813,6 +1813,60 @@
     "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410015401",
     "updated": "2027-01-01"
   },
+  "news": {
+    "items": [
+      {
+        "date": "2027-01-01T06:33:28+00:00",
+        "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9sMGhHcWx6MTBWQU1tNFJZdlpjcWtPaWJQcmlVT3BpLUtJZmNNMG9rN3NsaEk5NHN0emwwcHNwVHRuUGRja2dYRGUyRmpSVFVGU3VfMGg3X3VIMlJFa254MDdnSE9sQVBXaGNLYTg4OUNyalE1bmNJTDV3?oc=5",
+        "source": "mycalgary.com",
+        "title": "Temple Crime Statistics Update - mycalgary.com"
+      },
+      {
+        "date": "2027-01-01T06:32:05+00:00",
+        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSE0zUEhtY3NVOWRkWjFzeEFVYVVkb28yOW05VllRZ0llWWxZZzBGc28ycXNrZ2FUTF9COWJrS3lYS3hsb2RGcEJBX01IYVpUWjduWHYtZTBYTjBKc0NyOFhXWmtLQVU3U1ZzRzVwM3JoWmlDbFU4WlZDLW5UYXhOQjNvbUxWZw?oc=5",
+        "source": "mycalgary.com",
+        "title": "Springbank Hill Crime Statistics Update - mycalgary.com"
+      },
+      {
+        "date": "2027-01-01T06:30:08+00:00",
+        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZ0o4aTAyNWJtX2FiQkVFWFZza2dRVWx3UGgtdE1yN0ltUVl2eE16Z3FoanRtQXlBNGhzejVNMlV4bFBZNjJXVEVVYkI4TkxnUUxxcVhNU1Y2ZFJSOEpCeVppUGdLYUdPMFA1VU03ZzVJT3pjNEZ2LVd4a3o0LW1QQnowblA?oc=5",
+        "source": "mycalgary.com",
+        "title": "Shawnee Slopes Crime Statistics Update - mycalgary.com"
+      },
+      {
+        "date": "2027-01-01T06:19:52+00:00",
+        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZlBFR280Z1Vuc0VkbGstb2hVSGpfX3lhcWFTMWdOSGxCWGhHSWZISnVxODdUMm1JempIZ3IyM1lwcnpnWUNfV3ByVEJkOXpOZ0dzU2J1TDV4d084MVI3LW1lQ2VFZzBjRXZ4ZHVjUk9SalJzWTBZTE5Fc0g3c0Fldg?oc=5",
+        "source": "My Calgary",
+        "title": "Marlborough Crime Statistics Update - My Calgary"
+      },
+      {
+        "date": "2027-01-01T06:05:09+00:00",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBWWVJodGxqZm5Fd1l5WFY5ZEdkMmVqM3dzc19KZG1PXzJkSVJzZEZqRmZaMEJaTmI0U05KelhUOWo1VmxaQ2FFQklmUGkxb3l1WTVNdnF4U1lFcm10U2d5akVfYTVMOW9KaURlbWdWUGhBbndxZk1lRm9MRHQydw?oc=5",
+        "source": "My Calgary",
+        "title": "Chaparral Crime Statistics Update - My Calgary"
+      },
+      {
+        "date": "2027-01-01T06:02:13+00:00",
+        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZl9KcVQ3aDJWOWVQS2lCY2c4QkZFUmRqb2Y5UWItUFFRR2pOelhmUTdNaWdjV3QzMFJvRTJIb1BUT3JRSGZKSUNCQ0JyZ1ZqNDJDVlNoMkF2aEJuOVppU2d1am5nU21VYzZ3bDVpM01sUUl1dXBFUU5uaVZKc2RRalZCdmZpSVB2bHc?oc=5",
+        "source": "My Calgary",
+        "title": "Beddington Heights Crime Statistics Update - My Calgary"
+      },
+      {
+        "date": "2027-01-01T05:05:08+00:00",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRWUzcmNFUkVLenotWlo0aEZob29xTG5uS0hPM3c2Ui1sOTYwekRMdHVSZXRfSGQ4Wmg1YTJTLUlyRjJxS3F4Q05odk1Zcjc5c2VqMUpVRHRGZ1RSeU1RQ0Mtem9Pc2FQNHg2MWxSbWEzVm9aUEJ2RWt3dS02ZmtHd2VLNDhmSkVSU0lMRW5iU1dXMmR3Vm91dHBfckNOcDNYc003Rm1aTnI?oc=5",
+        "source": "Dosya Haber",
+        "title": "Jets Visit Calgary for Final Regular-Season Game at Saddledome - Dosya Haber"
+      },
+      {
+        "date": "2026-12-30T16:49:32+00:00",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9xcktGU0FHZmhIakVhVDFiRDVlMFF4OVF6aGxLUzVUZWZKS0RLejYtY0lnX1lpbGFSYzkydnFncnFhRzdWY2Vya2pOMWlRYm1xMm0xaGl2ZkRiWm9aSGM5WHlsZWhiRFVYOFc4TEx3NA?oc=5",
+        "source": "opendatacanada.ca",
+        "title": "Canada's top 10% by income in 2020: 15.6% of Calgary-area residents, 3.4% in Drummondville - opendatacanada.ca"
+      }
+    ],
+    "period": "2027-01-01",
+    "updated": "2027-01-01"
+  },
   "outflow": {
     "period": "2026-07",
     "previous": 12923.0,
