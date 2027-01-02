@@ -63,7 +63,7 @@ for pid,fields in [
  ("17100040",dict(immigrants="^immigrants$",temporary="^net non-permanent",emigration="^net emigration")),
  ("17100009",dict(population=".*")),
  ("14100459",dict(jobless="unemployment rate",employment="^employment rate")),
- ("34100150",dict(unabsorbed="unabsorbed",absorbed="^absor[bp]")),
+ ("34100149",dict(unabsorbed="unabsorbed",absorbed="^absor[bp]")),
  ("34100154",dict(starts="housing starts",completions="housing completions"))]:
     try:stats(pid,fields)
     except Exception as e:print(pid,str(e)[:120])
