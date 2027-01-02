@@ -1,6 +1,7 @@
 """Refresh independently, preserving last successful observations on failure."""
 import datetime as dt, urllib.request, re, json, zipfile, csv, io, subprocess, pathlib, math
-today=dt.date.today()
+from zoneinfo import ZoneInfo
+today=dt.datetime.now(ZoneInfo("America/Edmonton")).date()
 path=pathlib.Path("public/data/calgary-updates.json")
 data=json.loads(path.read_text()) if path.exists() else {}
 def fetch(url):
@@ -20,17 +21,34 @@ def stats(pid,fields):
     rows=csv.DictReader(io.TextIOWrapper(z.open(f),encoding="utf-8-sig"))
     groups={k:{} for k in fields}
     sample=set()
+    cities={}
     for r in rows:
-        if not r["GEO"].startswith("Calgary" if pid.startswith(("14","34")) else "Alberta"):continue
+        metro=pid.startswith(("14","34"))
+        if not metro and r["GEO"]!="Alberta":continue
         date=r["REF_DATE"]
         if int(date[:4])<today.year-3:continue
         dims="|".join(list(r.values())[3:list(r).index("UOM")]).lower()
+        if metro and ("," not in r["GEO"] or "metropolitan areas" in r["GEO"].lower()):continue
         sample.add(dims)
         for key,pattern in fields.items():
             if not re.search(pattern,dims) or not r['VALUE']:continue
-            if pid.startswith("14") and ('15 years and over' not in dims or not re.search('both sexes|total, gender|total - gender',dims)):continue
+            if pid.startswith("14") and not dims.endswith("|estimate|seasonally adjusted"):continue
             if pid.startswith("34") and 'total' not in dims and 'all types' not in dims and '|' in dims:continue
+            if metro:
+                cities.setdefault(r["GEO"],{}).setdefault(key,{})[date]=float(r['VALUE'])
+                if not r["GEO"].startswith("Calgary,"):continue
             groups[key].setdefault(dims,{})[date]=float(r['VALUE'])
+    if cities:
+        output={}
+        for city,info in cities.items():
+            for key,values in info.items():
+                date=max(values)
+                prior=str(int(date[:4])-1)+date[4:]
+                if prior in values:
+                    output.setdefault(city,{})[key]=[date,values[date],values[prior]]
+        print(pid,len(output),list(output)[:3])
+        if len(output)>10:
+            put('metros'+pid,dict(period=max(x[0] for v in output.values() for x in v.values()),cities=output,source="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid="+pid+"01"))
     print(pid,sorted(sample)[:5])
     for key,series in groups.items():
         if len(series)!=1:
@@ -41,10 +59,10 @@ def stats(pid,fields):
         if prior not in values or not math.isfinite(values[date]):continue
         put(key,dict(period=date,value=values[date],previous=values[prior],source="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid="+pid+"01"))
 for pid,fields in [
- ("17100020",dict(inflow="^in-migrants",outflow="^out-migrants",net="^net interprovincial")),
- ("17100040",dict(immigrants="^immigrants$",temporary="^net non-permanent",international="^net international")),
+ ("17100020",dict(inflow="^in-migrants",outflow="^out-migrants",)),
+ ("17100040",dict(immigrants="^immigrants$",temporary="^net non-permanent",emigration="^net emigration")),
  ("17100009",dict(population=".*")),
- ("14100459",dict(jobless="unemployment rate",employment="employment rate")),
+ ("14100459",dict(jobless="unemployment rate",employment="^employment rate")),
  ("34100154",dict(starts="housing starts",completions="housing completions"))]:
     try:stats(pid,fields)
     except Exception as e:print(pid,str(e)[:120])
@@ -81,5 +99,7 @@ def housing():
         except Exception as e:print(period,type(e).__name__,str(e)[:90])
         month=month.replace(day=1)-dt.timedelta(days=1)
 housing()
+for k,v in data.items():
+    if v['updated']>today.isoformat():v['updated']=today.isoformat()
 if not data:raise RuntimeError("No validated sources")
 path.write_text(json.dumps(data,indent=2,sort_keys=True,allow_nan=False)+"\n")
