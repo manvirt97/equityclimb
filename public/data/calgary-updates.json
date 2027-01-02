@@ -3,8 +3,22 @@
     "period": "2026-11",
     "previous": 2988.0,
     "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410015401",
-    "updated": "2027-01-02",
+    "updated": "2027-01-01",
     "value": 3028.0
+  },
+  "emigration": {
+    "period": "2026-07",
+    "previous": 1940.0,
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710004001",
+    "updated": "2027-01-01",
+    "value": 1947.0
+  },
+  "employment": {
+    "period": "2026-11",
+    "previous": 64.7,
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410045901",
+    "updated": "2027-01-01",
+    "value": 66.7
   },
   "housing": {
     "period": "2026-11",
@@ -826,48 +840,1005 @@
       ]
     },
     "source": "https://www.creb.com/Housing_Statistics/documents/11_2026_Calgary_Monthly_Stats_Package.pdf",
-    "updated": "2027-01-02"
+    "updated": "2027-01-01"
   },
   "immigrants": {
     "period": "2026-07",
     "previous": 12963.0,
     "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710004001",
-    "updated": "2027-01-02",
+    "updated": "2027-01-01",
     "value": 15551.0
   },
   "inflow": {
     "period": "2026-07",
     "previous": 18673.0,
     "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710002001",
-    "updated": "2027-01-02",
+    "updated": "2027-01-01",
     "value": 17940.0
+  },
+  "jobless": {
+    "period": "2026-11",
+    "previous": 7.2,
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410045901",
+    "updated": "2027-01-01",
+    "value": 6.9
+  },
+  "metros14100459": {
+    "cities": {
+      "Abbotsford-Mission, British Columbia": {
+        "employment": [
+          "2026-11",
+          59.8,
+          61.4
+        ],
+        "jobless": [
+          "2026-11",
+          6.7,
+          7.2
+        ]
+      },
+      "Barrie, Ontario": {
+        "employment": [
+          "2026-11",
+          61.4,
+          62.1
+        ],
+        "jobless": [
+          "2026-11",
+          5.5,
+          8.4
+        ]
+      },
+      "Belleville - Quinte West, Ontario": {
+        "employment": [
+          "2026-11",
+          57.1,
+          53.9
+        ],
+        "jobless": [
+          "2026-11",
+          5.8,
+          8.8
+        ]
+      },
+      "Brantford, Ontario": {
+        "employment": [
+          "2026-11",
+          63.3,
+          61.9
+        ],
+        "jobless": [
+          "2026-11",
+          5.2,
+          9.0
+        ]
+      },
+      "Calgary, Alberta": {
+        "employment": [
+          "2026-11",
+          66.7,
+          64.7
+        ],
+        "jobless": [
+          "2026-11",
+          6.9,
+          7.2
+        ]
+      },
+      "Chilliwack, British Columbia": {
+        "employment": [
+          "2026-11",
+          62.9,
+          60.0
+        ],
+        "jobless": [
+          "2026-11",
+          5.7,
+          7.2
+        ]
+      },
+      "Drummondville, Qu\u00e9bec": {
+        "employment": [
+          "2026-11",
+          64.2,
+          66.4
+        ],
+        "jobless": [
+          "2026-11",
+          5.5,
+          5.0
+        ]
+      },
+      "Edmonton, Alberta": {
+        "employment": [
+          "2026-11",
+          63.2,
+          64.0
+        ],
+        "jobless": [
+          "2026-11",
+          6.9,
+          7.6
+        ]
+      },
+      "Fredericton, New Brunswick": {
+        "employment": [
+          "2026-11",
+          61.8,
+          61.7
+        ],
+        "jobless": [
+          "2026-11",
+          7.1,
+          6.7
+        ]
+      },
+      "Greater Sudbury, Ontario": {
+        "employment": [
+          "2026-11",
+          60.6,
+          58.5
+        ],
+        "jobless": [
+          "2026-11",
+          5.3,
+          6.7
+        ]
+      },
+      "Guelph, Ontario": {
+        "employment": [
+          "2026-11",
+          68.7,
+          61.0
+        ],
+        "jobless": [
+          "2026-11",
+          5.4,
+          8.3
+        ]
+      },
+      "Halifax, Nova Scotia": {
+        "employment": [
+          "2026-11",
+          65.3,
+          64.0
+        ],
+        "jobless": [
+          "2026-11",
+          5.3,
+          5.6
+        ]
+      },
+      "Hamilton, Ontario": {
+        "employment": [
+          "2026-11",
+          60.3,
+          61.1
+        ],
+        "jobless": [
+          "2026-11",
+          8.3,
+          7.2
+        ]
+      },
+      "Kamloops, British Columbia": {
+        "employment": [
+          "2026-11",
+          59.5,
+          61.7
+        ],
+        "jobless": [
+          "2026-11",
+          4.4,
+          8.7
+        ]
+      },
+      "Kelowna, British Columbia": {
+        "employment": [
+          "2026-11",
+          64.2,
+          62.7
+        ],
+        "jobless": [
+          "2026-11",
+          8.0,
+          10.4
+        ]
+      },
+      "Kingston, Ontario": {
+        "employment": [
+          "2026-11",
+          58.5,
+          57.8
+        ],
+        "jobless": [
+          "2026-11",
+          6.0,
+          5.7
+        ]
+      },
+      "Kitchener-Cambridge-Waterloo, Ontario": {
+        "employment": [
+          "2026-11",
+          66.2,
+          63.4
+        ],
+        "jobless": [
+          "2026-11",
+          6.2,
+          8.0
+        ]
+      },
+      "Lethbridge, Alberta": {
+        "employment": [
+          "2026-11",
+          59.8,
+          62.7
+        ],
+        "jobless": [
+          "2026-11",
+          5.4,
+          7.8
+        ]
+      },
+      "London, Ontario": {
+        "employment": [
+          "2026-11",
+          57.8,
+          61.6
+        ],
+        "jobless": [
+          "2026-11",
+          7.8,
+          7.1
+        ]
+      },
+      "Moncton, New Brunswick": {
+        "employment": [
+          "2026-11",
+          60.7,
+          62.3
+        ],
+        "jobless": [
+          "2026-11",
+          6.5,
+          6.4
+        ]
+      },
+      "Montr\u00e9al, Quebec": {
+        "employment": [
+          "2026-11",
+          61.6,
+          62.4
+        ],
+        "jobless": [
+          "2026-11",
+          6.9,
+          5.9
+        ]
+      },
+      "Nanaimo, British Columbia": {
+        "employment": [
+          "2026-11",
+          59.6,
+          58.4
+        ],
+        "jobless": [
+          "2026-11",
+          4.7,
+          6.4
+        ]
+      },
+      "Oshawa, Ontario": {
+        "employment": [
+          "2026-11",
+          61.3,
+          64.1
+        ],
+        "jobless": [
+          "2026-11",
+          8.9,
+          8.7
+        ]
+      },
+      "Ottawa-Gatineau, Ontario part, Ontario/Quebec": {
+        "employment": [
+          "2026-11",
+          61.0,
+          61.0
+        ],
+        "jobless": [
+          "2026-11",
+          7.7,
+          7.3
+        ]
+      },
+      "Ottawa-Gatineau, Ontario/Quebec": {
+        "employment": [
+          "2026-11",
+          60.5,
+          61.1
+        ],
+        "jobless": [
+          "2026-11",
+          7.4,
+          7.3
+        ]
+      },
+      "Ottawa-Gatineau, Quebec part, Ontario/Quebec": {
+        "employment": [
+          "2026-11",
+          58.6,
+          61.9
+        ],
+        "jobless": [
+          "2026-11",
+          6.4,
+          7.3
+        ]
+      },
+      "Peterborough, Ontario": {
+        "employment": [
+          "2026-11",
+          57.3,
+          56.4
+        ],
+        "jobless": [
+          "2026-11",
+          8.8,
+          6.3
+        ]
+      },
+      "Qu\u00e9bec, Quebec": {
+        "employment": [
+          "2026-11",
+          64.0,
+          66.7
+        ],
+        "jobless": [
+          "2026-11",
+          3.7,
+          4.2
+        ]
+      },
+      "Red Deer, Alberta": {
+        "employment": [
+          "2026-11",
+          67.2,
+          59.7
+        ],
+        "jobless": [
+          "2026-11",
+          4.9,
+          8.9
+        ]
+      },
+      "Regina, Saskatchewan": {
+        "employment": [
+          "2026-11",
+          66.1,
+          65.4
+        ],
+        "jobless": [
+          "2026-11",
+          5.7,
+          7.0
+        ]
+      },
+      "Saguenay, Quebec": {
+        "employment": [
+          "2026-11",
+          60.5,
+          56.3
+        ],
+        "jobless": [
+          "2026-11",
+          3.9,
+          5.1
+        ]
+      },
+      "Saint John, New Brunswick": {
+        "employment": [
+          "2026-11",
+          59.6,
+          55.9
+        ],
+        "jobless": [
+          "2026-11",
+          5.5,
+          6.8
+        ]
+      },
+      "Saskatoon, Saskatchewan": {
+        "employment": [
+          "2026-11",
+          64.6,
+          66.8
+        ],
+        "jobless": [
+          "2026-11",
+          5.6,
+          5.7
+        ]
+      },
+      "Sherbrooke, Quebec": {
+        "employment": [
+          "2026-11",
+          59.4,
+          59.2
+        ],
+        "jobless": [
+          "2026-11",
+          4.7,
+          5.4
+        ]
+      },
+      "St. Catharines-Niagara, Ontario": {
+        "employment": [
+          "2026-11",
+          53.6,
+          54.5
+        ],
+        "jobless": [
+          "2026-11",
+          7.5,
+          6.7
+        ]
+      },
+      "St. John's, Newfoundland and Labrador": {
+        "employment": [
+          "2026-11",
+          62.4,
+          61.4
+        ],
+        "jobless": [
+          "2026-11",
+          6.5,
+          7.5
+        ]
+      },
+      "Thunder Bay, Ontario": {
+        "employment": [
+          "2026-11",
+          59.3,
+          62.2
+        ],
+        "jobless": [
+          "2026-11",
+          4.2,
+          4.8
+        ]
+      },
+      "Toronto, Ontario": {
+        "employment": [
+          "2026-11",
+          62.2,
+          61.2
+        ],
+        "jobless": [
+          "2026-11",
+          7.4,
+          8.2
+        ]
+      },
+      "Trois-Rivi\u00e8res, Quebec": {
+        "employment": [
+          "2026-11",
+          57.4,
+          59.0
+        ],
+        "jobless": [
+          "2026-11",
+          5.2,
+          4.0
+        ]
+      },
+      "Vancouver, British Columbia": {
+        "employment": [
+          "2026-11",
+          63.3,
+          62.4
+        ],
+        "jobless": [
+          "2026-11",
+          6.7,
+          6.2
+        ]
+      },
+      "Victoria, British Columbia": {
+        "employment": [
+          "2026-11",
+          62.1,
+          63.7
+        ],
+        "jobless": [
+          "2026-11",
+          4.7,
+          4.1
+        ]
+      },
+      "Windsor, Ontario": {
+        "employment": [
+          "2026-11",
+          58.2,
+          60.3
+        ],
+        "jobless": [
+          "2026-11",
+          8.9,
+          8.0
+        ]
+      },
+      "Winnipeg, Manitoba": {
+        "employment": [
+          "2026-11",
+          64.1,
+          64.0
+        ],
+        "jobless": [
+          "2026-11",
+          4.9,
+          6.3
+        ]
+      }
+    },
+    "period": "2026-11",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410045901",
+    "updated": "2027-01-01"
+  },
+  "metros34100154": {
+    "cities": {
+      "Abbotsford-Mission, British Columbia": {
+        "completions": [
+          "2026-11",
+          18.0,
+          11.0
+        ],
+        "starts": [
+          "2026-11",
+          184.0,
+          53.0
+        ]
+      },
+      "Barrie, Ontario": {
+        "completions": [
+          "2026-11",
+          56.0,
+          116.0
+        ],
+        "starts": [
+          "2026-11",
+          465.0,
+          104.0
+        ]
+      },
+      "Brantford, Ontario": {
+        "completions": [
+          "2026-11",
+          19.0,
+          34.0
+        ],
+        "starts": [
+          "2026-11",
+          64.0,
+          58.0
+        ]
+      },
+      "Calgary, Alberta": {
+        "completions": [
+          "2026-11",
+          3028.0,
+          2988.0
+        ],
+        "starts": [
+          "2026-11",
+          2506.0,
+          2488.0
+        ]
+      },
+      "Edmonton, Alberta": {
+        "completions": [
+          "2026-11",
+          1946.0,
+          2325.0
+        ],
+        "starts": [
+          "2026-11",
+          2540.0,
+          1634.0
+        ]
+      },
+      "Greater Sudbury, Ontario": {
+        "completions": [
+          "2026-11",
+          49.0,
+          15.0
+        ],
+        "starts": [
+          "2026-11",
+          16.0,
+          113.0
+        ]
+      },
+      "Guelph, Ontario": {
+        "completions": [
+          "2026-11",
+          73.0,
+          30.0
+        ],
+        "starts": [
+          "2026-11",
+          19.0,
+          16.0
+        ]
+      },
+      "Halifax, Nova Scotia": {
+        "completions": [
+          "2026-11",
+          88.0,
+          178.0
+        ],
+        "starts": [
+          "2026-11",
+          256.0,
+          398.0
+        ]
+      },
+      "Hamilton, Ontario": {
+        "completions": [
+          "2026-11",
+          987.0,
+          105.0
+        ],
+        "starts": [
+          "2026-11",
+          66.0,
+          95.0
+        ]
+      },
+      "Kelowna, British Columbia": {
+        "completions": [
+          "2026-11",
+          430.0,
+          653.0
+        ],
+        "starts": [
+          "2026-11",
+          146.0,
+          214.0
+        ]
+      },
+      "Kingston, Ontario": {
+        "completions": [
+          "2026-11",
+          201.0,
+          46.0
+        ],
+        "starts": [
+          "2026-11",
+          403.0,
+          47.0
+        ]
+      },
+      "Kitchener-Cambridge-Waterloo, Ontario": {
+        "completions": [
+          "2026-11",
+          744.0,
+          318.0
+        ],
+        "starts": [
+          "2026-11",
+          120.0,
+          87.0
+        ]
+      },
+      "London, Ontario": {
+        "completions": [
+          "2026-11",
+          165.0,
+          285.0
+        ],
+        "starts": [
+          "2026-11",
+          696.0,
+          326.0
+        ]
+      },
+      "Moncton, New Brunswick": {
+        "completions": [
+          "2026-11",
+          392.0,
+          279.0
+        ],
+        "starts": [
+          "2026-11",
+          226.0,
+          454.0
+        ]
+      },
+      "Montr\u00e9al, Quebec": {
+        "completions": [
+          "2026-11",
+          2684.0,
+          2289.0
+        ],
+        "starts": [
+          "2026-11",
+          3086.0,
+          3289.0
+        ]
+      },
+      "Oshawa, Ontario": {
+        "completions": [
+          "2026-11",
+          327.0,
+          108.0
+        ],
+        "starts": [
+          "2026-11",
+          109.0,
+          109.0
+        ]
+      },
+      "Ottawa-Gatineau, Ontario part, Ontario/Quebec": {
+        "completions": [
+          "2026-11",
+          1046.0,
+          724.0
+        ],
+        "starts": [
+          "2026-11",
+          645.0,
+          1052.0
+        ]
+      },
+      "Ottawa-Gatineau, Ontario/Quebec": {
+        "completions": [
+          "2026-11",
+          1192.0,
+          923.0
+        ],
+        "starts": [
+          "2026-11",
+          798.0,
+          1155.0
+        ]
+      },
+      "Ottawa-Gatineau, Quebec part, Ontario/Quebec": {
+        "completions": [
+          "2026-11",
+          146.0,
+          199.0
+        ],
+        "starts": [
+          "2026-11",
+          153.0,
+          103.0
+        ]
+      },
+      "Peterborough, Ontario": {
+        "completions": [
+          "2026-11",
+          10.0,
+          86.0
+        ],
+        "starts": [
+          "2026-11",
+          7.0,
+          10.0
+        ]
+      },
+      "Qu\u00e9bec, Quebec": {
+        "completions": [
+          "2026-11",
+          870.0,
+          440.0
+        ],
+        "starts": [
+          "2026-11",
+          689.0,
+          770.0
+        ]
+      },
+      "Regina, Saskatchewan": {
+        "completions": [
+          "2026-11",
+          89.0,
+          88.0
+        ],
+        "starts": [
+          "2026-11",
+          117.0,
+          79.0
+        ]
+      },
+      "Saguenay, Quebec": {
+        "completions": [
+          "2026-11",
+          56.0,
+          62.0
+        ],
+        "starts": [
+          "2026-11",
+          222.0,
+          79.0
+        ]
+      },
+      "Saint John, New Brunswick": {
+        "completions": [
+          "2026-11",
+          78.0,
+          41.0
+        ],
+        "starts": [
+          "2026-11",
+          190.0,
+          134.0
+        ]
+      },
+      "Saskatoon, Saskatchewan": {
+        "completions": [
+          "2026-11",
+          160.0,
+          266.0
+        ],
+        "starts": [
+          "2026-11",
+          471.0,
+          161.0
+        ]
+      },
+      "Sherbrooke, Quebec": {
+        "completions": [
+          "2026-11",
+          93.0,
+          111.0
+        ],
+        "starts": [
+          "2026-11",
+          109.0,
+          291.0
+        ]
+      },
+      "St. Catharines-Niagara, Ontario": {
+        "completions": [
+          "2026-11",
+          298.0,
+          153.0
+        ],
+        "starts": [
+          "2026-11",
+          287.0,
+          239.0
+        ]
+      },
+      "St. John's, Newfoundland and Labrador": {
+        "completions": [
+          "2026-11",
+          121.0,
+          103.0
+        ],
+        "starts": [
+          "2026-11",
+          120.0,
+          130.0
+        ]
+      },
+      "Thunder Bay, Ontario": {
+        "completions": [
+          "2026-11",
+          31.0,
+          16.0
+        ],
+        "starts": [
+          "2026-11",
+          35.0,
+          14.0
+        ]
+      },
+      "Toronto, Ontario": {
+        "completions": [
+          "2026-11",
+          4014.0,
+          1586.0
+        ],
+        "starts": [
+          "2026-11",
+          3339.0,
+          2051.0
+        ]
+      },
+      "Trois-Rivi\u00e8res, Quebec": {
+        "completions": [
+          "2026-11",
+          32.0,
+          95.0
+        ],
+        "starts": [
+          "2026-11",
+          51.0,
+          117.0
+        ]
+      },
+      "Vancouver, British Columbia": {
+        "completions": [
+          "2026-11",
+          2427.0,
+          3012.0
+        ],
+        "starts": [
+          "2026-11",
+          1488.0,
+          2383.0
+        ]
+      },
+      "Victoria, British Columbia": {
+        "completions": [
+          "2026-11",
+          500.0,
+          409.0
+        ],
+        "starts": [
+          "2026-11",
+          142.0,
+          267.0
+        ]
+      },
+      "Windsor, Ontario": {
+        "completions": [
+          "2026-11",
+          49.0,
+          108.0
+        ],
+        "starts": [
+          "2026-11",
+          197.0,
+          232.0
+        ]
+      },
+      "Winnipeg, Manitoba": {
+        "completions": [
+          "2026-11",
+          354.0,
+          414.0
+        ],
+        "starts": [
+          "2026-11",
+          600.0,
+          954.0
+        ]
+      }
+    },
+    "period": "2026-11",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410015401",
+    "updated": "2027-01-01"
   },
   "outflow": {
     "period": "2026-07",
     "previous": 12923.0,
     "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710002001",
-    "updated": "2027-01-02",
+    "updated": "2027-01-01",
     "value": 13498.0
   },
   "population": {
     "period": "2026-10-01",
     "previous": 5052333.0,
     "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901",
-    "updated": "2027-01-02",
+    "updated": "2027-01-01",
     "value": 5117816.0
   },
   "starts": {
     "period": "2026-11",
     "previous": 2488.0,
     "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410015401",
-    "updated": "2027-01-02",
+    "updated": "2027-01-01",
     "value": 2506.0
   },
   "temporary": {
     "period": "2026-07",
     "previous": 4932.0,
     "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710004001",
-    "updated": "2027-01-02",
+    "updated": "2027-01-01",
     "value": -7024.0
   }
 }
