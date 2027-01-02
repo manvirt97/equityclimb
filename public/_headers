@@ -13,3 +13,12 @@
 /data/calgary-updates.json
   Access-Control-Allow-Origin: https://equityclimb-calgary-intelligence.immensefort256.chatgpt.site
   Cache-Control: no-store
+
+
+/data/calgary-assessed.json
+  Access-Control-Allow-Origin: https://equityclimb-calgary-intelligence.immensefort256.chatgpt.site
+  Cache-Control: no-cache
+
+/data/canada-places.json
+  Access-Control-Allow-Origin: https://equityclimb-calgary-intelligence.immensefort256.chatgpt.site
+  Cache-Control: no-cache

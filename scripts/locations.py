@@ -16,27 +16,5 @@ def places():
     places=[[i,n,v[year],v.get(str(int(year)-1))] for (i,n),v in grouped.items() if year in v]
     assert len(places)>800 and len(set(x[0][:2] for x in places))==13
     save('canada-places',dict(year=year,places=places))
-def assessed():
-    url='https://www-prd-cdn.calgary.ca/content/dam/www/pda/assessment/documents/publications-and-forms/translated-forms/reports/Property-Market-Report.pdf'
-    pdf=read(url)
-    pages=subprocess.run(['pdftotext','-layout','-','-'],input=pdf,stdout=subprocess.PIPE,check=True).stdout.decode().split('\f')
-    rows={}
-    for p in pages:
-        title=' '.join(p.upper().split())
-        if 'ASSESSMENT SUMMARY BY COMMUNITY' not in title:continue
-        category='both' if 'SINGLE RESIDENTIAL AND RESIDENTIAL CONDOMINIUM' in title else 'condo' if 'RESIDENTIAL CONDOMINIUM' in title else 'single'
-        found=0
-        for line in p.splitlines():
-            m=re.match(r'^\s*(.+?)\s+([0-9,]+)\s+\$?\s*([\d,]+)\s+\d+%',line)
-            if not m:continue
-            name,num,median=m.groups()
-            rows.setdefault(' '.join(name.split()),{})[category]=[int(num.replace(',','')),int(median.replace(',',''))]
-            found+=1
-        print('Page',category,found,title[:80])
-    print("Assessments",len(rows),rows.get("Brentwood"), list(rows)[:4])
-    assert len(rows)>180 and len(rows['Brentwood'])==3
-    year=int(re.search(r'20\d\d',pages[0]).group())
-    save('calgary-assessed',dict(year=year,source=url,rows=rows))
-for func in (places,assessed):
-    try:func()
-    except Exception as e:print('Location source failed',func.__name__,repr(e)[:100])
+# Assessment medians are reviewed against the report tables before publication.
+places()

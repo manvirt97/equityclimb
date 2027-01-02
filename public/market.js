@@ -89,12 +89,75 @@ return graph()+`<section><h3>Year-over-year comparison</h3>${fields.map(([name,d
 const roster=["Abbeydale","Acadia","Albert Park/Radisson Heights","Altadore","Applewood Park","Arbour Lake","Aspen Woods","Auburn Bay","Banff Trail","Bankview","Bayview","Beddington Heights","Bel-Aire","Belmont","Beltline","Bonavista Downs","Bowness","Braeside","Brentwood","Bridgeland/Riverside","Bridlewood","Britannia","Cambrian Heights","Canyon Meadows","Capitol Hill","Carrington","Castleridge","Cedarbrae","Chaparral","Charleswood","Chinatown","Chinook Park","Christie Park","Citadel","Cityscape","Cliff Bungalow","Coach Hill","Collingwood","Copperfield","Coral Springs","Cornerstone","Cougar Ridge","Country Hills","Country Hills Village","Coventry Hills","Cranston","Crescent Heights","Crestmont","Currie Barracks","Dalhousie","Deer Ridge","Deer Run","Diamond Cove","Discovery Ridge","Douglasdale/Glen","Dover","Downtown East Village","Downtown West End","Downtown Commercial Core","Eagle Ridge","Eau Claire","Edgemont","Elbow Park","Elboya","Erin Woods","Erlton","Evanston","Evergreen","Fairview","Falconridge","Fish Creek Park","Forest Heights","Forest Lawn","Garrison Green","Garrison Woods","Glamorgan","Glenbrook","Glendale","Greenview","Greenwood/Greenbriar","Hamptons","Harvest Hills","Hawkwood","Haysboro","Hidden Valley","Highland Park","Highwood","Hillhurst","Hounsfield Heights/Briar Hill","Huntington Hills","Inglewood","Kelvin Grove","Killarney/Glengarry","Kincora","Kingsland","Lake Bonavista","Lakeview","Legacy","Lincoln Park","Livingston","Lower Mount Royal","MacEwan Glen","Mahogany","Manchester","Maple Ridge","Marlborough Park","Marlborough","Martindale","Mayfair","Mayland Heights","McKenzie Lake","McKenzie Towne","Meadowlark Park","Midnapore","Millrise","Mission","Monterey Park","Montgomery","Mount Pleasant","New Brighton","Nolan Hill","North Glenmore Park","North Haven Upper","North Haven","Oakridge","Ogden","Palliser","Panorama Hills","Parkdale","Parkhill","Parkland","Patterson","Penbrooke Meadows","Pineridge","Pine Creek","Point Mckay","Pump Hill","Queens Park Village","Queensland","Ramsay","Ranchlands","Redstone","Red Carpet","Renfrew","Richmond","Rideau Park","Riverbend","Rocky Ridge","Rosedale","Rosemont","Rosscarrock","Roxboro","Royal Oak","Rundle","Rutland Park","Saddle Ridge","Sage Hill","Sandstone Valley","Scarboro","Scarboro/Sunalta West","Scenic Acres","Seton","Shaganappi","Shawnee Slopes","Shawnessy","Shepard Industrial","Sherwood","Silverado","Silver Springs","Signal Hill","Skyview Ranch","Somerset","South Calgary","Southview","Southwood","Springbank Hill","Spruce Cliff","St. Andrews Heights","Strathcona Park","Sunalta","Sundance","Sunnyside","Taradale","Temple","Thorncliffe","Tuscany","Tuxedo Park","University District","University Heights","Upper Mount Royal","Valley Ridge","Varsity","Vista Heights","Walden","Westgate","West Hillhurst","West Springs","Whitehorn","Wildwood","Willow Park","Windsor Park","Winston Heights/Mountview","Wolf Willow","Woodbine","Woodlands","Yorkville"]
 let picks=['Brentwood','Varsity']
 C.pick=(i,n)=>{picks[i]=n;render()}
+
+const provinces={10:'Newfoundland and Labrador',11:'Prince Edward Island',12:'Nova Scotia',13:'New Brunswick',24:'Quebec',35:'Ontario',46:'Manitoba',47:'Saskatchewan',48:'Alberta',59:'British Columbia',60:'Yukon',61:'Northwest Territories',62:'Nunavut'}
+let province='48',municipal=[],populationYear='',assessed={},assessmentGroup='both',listingStatus=null
+const flat=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')
+const mark=x=>flat(x)
+const municipalName=n=>n.replace(/ \([^()]+\), [^,]+$/,'')
+const categories={both:'Combined residential',single:'Single residential',condo:'Residential condo'}
+const communityNames=()=>[...new Set([...roster.filter(n=>!assessed.rows||!['MacEwan Glen','Red Carpet','Parkhill'].includes(n)),...Object.keys(assessed.rows||{})])].filter(n=>!Object.keys(assessed.rows||{}).some(x=>flat(x)===flat(n)&&x!==n&&!Object.hasOwn(assessed.rows,n))).sort((a,b)=>a.localeCompare(b))
+const median=a=>money((a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2)
 function compare(){
-return '<section><h3>Compare neighbourhoods</h3><p>Use the Decision Centre to import authorized sales. Figures below use matching property types and the saved budget. District prices are separate.</p><div class="pair">'+picks.map((n,i)=>{
-const rows=C.listings.filter(r=>r.community.trim().toLowerCase()===n.toLowerCase()&&r.salePrice>0&&(!b||r.salePrice<=b)&&(C.type==='all'||r.type.trim().toLowerCase()===C.type||r.type.trim().toLowerCase()===types[C.type].toLowerCase())).map(r=>r.salePrice).sort((a,b)=>a-b)
-return '<div><select aria-label="Community '+(i+1)+'" onchange="EquityClimbIntel.pick('+i+',this.value)">'+opts(Object.fromEntries(roster.map(x=>[x,x])),n)+'</select><p>'+(rows.length?'Imported median sale '+money((rows[Math.floor(rows.length/2)]+rows[Math.floor((rows.length-1)/2)])/2)+' · '+rows.length+' sales across all supplied dates, unverified':'Sale prices unavailable')+'</p></div>'
-}).join('')+'</div>'+link('https://www.calgary.ca/communities/profiles.html','City profiles · 2021 Census')+'</section>'
+const names=communityNames()
+let values=picks.map(n=>assessed.rows?.[n]?.[assessmentGroup]?.[1])
+return `<section><div class="line"><h3>Compare neighbourhoods</h3><select aria-label="Assessment category" onchange="EquityClimbIntel.category(this.value)">${opts(categories,assessmentGroup)}</select></div>
+<p>City of Calgary · ${assessed.year||'2026'} median assessed values. These tax assessments cover all budgets. City categories differ from listing types, so the selector above controls both columns.</p>
+<div class="compGrid">${picks.map((n,i)=>{
+const rec=assessed.rows?.[n]||{}
+const rows=C.listings.filter(r=>(flat(r.community)===flat(n)||({'MacEwan':'macewanglen','Parkhill/Stanley Park':'parkhill','Red Carpet/Mountview Mobile Park':'redcarpet'})[n]===flat(r.community))&&r.salePrice>0&&(!b||r.salePrice<=b)&&(C.type==='all'||flat(r.type)===flat(C.type)||flat(r.type)===flat(types[C.type]))).map(r=>r.salePrice).sort((a,b)=>a-b)
+const value=values[i]
+return `<div class="localCard"><select aria-label="Community ${i+1}" onchange="EquityClimbIntel.pick(${i},this.value)">${names.map(x=>`<option ${x===n?'selected':''}>${safe(x)}</option>`).join('')}</select>
+<small>${categories[assessmentGroup]}</small><h2>${value?money(value):'No published median'}</h2>
+${value?`<small>${num(rec[assessmentGroup][0])} taxable accounts ${b?' · '+money(Math.abs(value-b))+(value>b?' above budget':' below or at budget'):''}</small>`:`<small>${Object.keys(rec).length?'Choose another assessment category.':'No row in this City report. Check the district table or add your own sales.'}</small>`}
+${Object.entries(categories).filter(([k])=>k!==assessmentGroup&&rec[k]).map(([k,t])=>`<div class="line"><span>${t}</span><b>${money(rec[k][1])}</b></div>`).join('')}
+${rows.length?`<p>Imported median sale <b>${median(rows)}</b> · ${rows.length} matching records across supplied dates, unverified.</p>`:''}</div>`
+}).join('')}</div>
+${values.every(Boolean)&&picks[0]!==picks[1]?`<p><strong>${values[0]===values[1]?'Same median':safe(picks[values[0]<values[1]?0:1])+' is '+money(Math.abs(values[1]-values[0]))+' lower'}</strong> · Differences in home size, age and mix can explain the gap.</p>`:''}
+<small>${assessed.source?link(assessed.source,'City assessment report'):'Assessment report pending'} · ${btn('Import sold comparables','nav(6)')} for actual sale prices filtered by strategy.</small></section>`
 }
+C.category=v=>{if(Object.hasOwn(categories,v)){assessmentGroup=v;render()}}
+function marketChoices(){
+let areas=Object.keys(metros()).filter(n=>n!=='Calgary'&&(n.endsWith(', '+provinces[province])||n.endsWith(', '+provinces[province].replace('Quebec','Québec'))||(n.endsWith('Ontario/Quebec')&&['24','35'].includes(province)&&(!n.includes(' part')||n.includes(provinces[province]+' part')))))
+let list=municipal.filter(([id])=>id.startsWith(province)&&id!=='4806016')
+return [areas.sort(),list]
+}
+function cityOptions(search=''){
+const [areas,list]=marketChoices(),match=n=>flat(n).includes(flat(search))
+let options=(v,n)=>`<option value="${safe(v)}" ${v===city?'selected':''}>${safe(n)}</option>`
+return '<option value="" disabled '+(city===''||search?'selected':'')+'>Select city or region</option>'+
+(province==='48'&&match('Calgary')?options('Calgary','Calgary · Full analyzer'):'')+
+`<optgroup label="Metro indicators">${areas.filter(match).map(x=>options(x,x.split(', ')[0]+(x.includes(' part')?' · '+x.split(', ')[1]:'')+' · Metro')).join('')}</optgroup><optgroup label="Municipal population">${list.filter(x=>match(x[1])).map(([id,n,count])=>options(id,n.replace(/, [^,]+$/,'')+' · '+num(count))).join('')}</optgroup>`
+}
+C.filterCities=s=>{let list=$('select[aria-label="City"]');list.innerHTML=cityOptions(s);$('.matches').textContent=(list.options.length-1)+' matches'}
+C.province=v=>{if(!provinces[v])return;province=v;city=v==='48'?'Calgary':'';page=0;render()}
+C.city=v=>{
+let place=municipal.find(x=>x[0]===v)
+if(!place&&!Object.hasOwn(metros(),v))return
+if(v==='Calgary'||v==='4806016'){province='48';v='Calgary'}
+else if(place)province=v.slice(0,2)
+city=v;page=0;render()
+}
+const heading=()=>`<div class="line"><div><small>REAL ESTATE · ${city==='Calgary'?latest():'CANADA'}</small><h1>${city==='Calgary'?'Calgary Analyzer':'Canadian markets'}</h1></div>${btn(busy?'Checking…':'↻ Refresh','update(true)','refreshNow')}</div>
+<div class="places"><label>Province or territory<select aria-label="Province or territory" onchange="EquityClimbIntel.province(this.value)">${Object.entries(provinces).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>`<option value="${k}" ${k===province?'selected':''}>${v}</option>`).join('')}</select></label><label>Find a city <span class="matches"></span><input type="search" placeholder="Search ${provinces[province]}" oninput="EquityClimbIntel.filterCities(this.value)"></label><label>City<select aria-label="City" onchange="EquityClimbIntel.city(this.value)">${cityOptions()}</select></label></div><div class="refreshState">${message()}</div>`
+function popCard(entry){
+if(!entry)return ''
+let [id,n,v,p]=entry
+return `<section><h3>${safe(municipalName(n))} · Municipal population</h3><h2>${num(v)} residents</h2><p>July 1, ${populationYear}${p?' · '+pct(100*(v/p-1))+' from '+num(p)+' a year earlier':''}. Population growth can support housing demand. Check household formation and construction before inferring a shortage.</p><small>${link('https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710015501','Statistics Canada · census subdivision '+id)} · 2021 boundaries</small></section>`
+}
+function metroPage(){
+let m=metros()[city],place=municipal.find(x=>x[0]===city)
+let match=place?marketChoices()[0].find(x=>mark(x.split(',')[0])===mark(municipalName(place[1]))):null
+if(!city)return `<section><h2>${provinces[province]}</h2><p>Choose a city above. ${marketChoices()[1].length} census subdivisions and ${marketChoices()[0].length} metro areas with indicators.</p>${btn('Return to Calgary',"city('Calgary')")}</section>`
+if(match)m=metros()[match]
+return popCard(place)+`<section><h2>${safe(match|| (place?municipalName(place[1]):city))}</h2><p>Regional comparison only. ${m?'The figures below cover the wider metro area.':'Local labour, construction and sale data are outside this release.'}</p>${Object.entries(m||{}).map(([key,[period,v,p]])=>card(key,{period,value:v,previous:p,...pickSource(key)})).join('')}${btn('Return to Calgary',"city('Calgary')",'primary')}</section>`
+}
+function mls(){
+const d=listingStatus?.ddf
+return `<section class="mls"><div class="line"><h3>MLS® listings · Calgary</h3><strong>${d?.publicEnabled?'DDF® enabled':d?.credentialsPresent?'Display approval pending':d?'DDF® disconnected':listingStatus?.error?'Status unavailable':'Checking feed status'}</strong></div><p>${d?.publicEnabled?'Participating brokerages only. Open Real Estate to view listings with their attribution.':d?'Live asking prices require an approved REALTOR.ca feed. Imported sales and municipal assessments are shown separately.':'Live listing access has not been confirmed.'}</p>${typeof V.homes==='function'?btn('Open Real Estate',"homesPage()"):''} ${link('https://www.realtor.ca/ab/calgary/real-estate','View Calgary on REALTOR.ca')} · ${link('https://support.crea.ca/DDF/Home/reaw','CREA feed access')}</section>`
+}
+C.homesPage=()=>go('homes')
+
 function districts(){
 let rows=C.data.districts.filter(x=>(!b||x.benchmark<=b)&&(C.type==='all'||C.type===x.type)&&(district==='All'||district===x.district)).sort((x,y)=>[y.monthsSupply-x.monthsSupply,x.benchmark-y.benchmark,x.monthsSupply-y.monthsSupply,y.yoyPct-x.yoyPct][g])
 return `<section><div class="line"><h3>District comparisons</h3><select aria-label="District" onchange="EquityClimbIntel.area(this.value)">${opts(Object.fromEntries(['All',...C.data.districts.map(x=>x.district)].map(x=>[x,x])),district)}</select></div><p>${['Most supply first for negotiation','Lowest entry price first. Check rents separately','Least competing supply first','Strongest annual price change first'][g]}. District figures cannot establish a neighbourhood’s value.</p><small>${link(src,'CREB districts')} · November 2026 snapshot</small><div class="ci-tablewrap"><table class="ci-table"><thead><tr><th>District</th><th>Type</th><th>Benchmark</th><th>Annual change</th><th>Months of supply</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.district}</td><td>${types[x.type]}</td><td>${money(x.benchmark)}</td><td>${pct(x.yoyPct)}</td><td>${x.monthsSupply}</td></tr>`).join('')}</tbody></table></div>${rows.length?'':'No matching benchmarks. Adjust the budget or type.'}</section>`
@@ -151,16 +214,23 @@ C.update=async(manual=false)=>{
 if(busy)return
 busy=true;paint()
 const fingerprint=()=>JSON.stringify([feeds,rates.policy?.value,rates.fiveYearPosted?.value,news.map(x=>x.title)]);const before=fingerprint()
+let local=Promise.allSettled([
+fetchJSON('/data/canada-places.json').then(x=>{if(!x.places?.length)throw Error();municipal=x.places.slice().sort((a,b)=>a[1].localeCompare(b[1]));populationYear=x.year}),
+fetchJSON('/data/calgary-assessed.json').then(x=>{if(!x.rows?.Brentwood)throw Error();assessed=x}),
+fetchJSON('/api/homes?mode=status').then(x=>{listingStatus=x})
+])
 let release=fetchJSON('/data/calgary-updates.json')
 let results=await Promise.allSettled([
 release.then(ingest),
 fetchJSON('/api/boc').then(r=>{if(!Number.isFinite(r.policy?.value)&&!Number.isFinite(r.fiveYearPosted?.value))throw Error();rates=r}),
 release.then(d=>{let entries=(d.news?.items||[]).filter(x=>/^https:\/\//.test(x.link)&&/calgary|airdrie|cochrane|okotoks|chestermere/i.test(x.title+' '+x.description)&&Date.parse(x.date)>Date.now()-30*86400000&&Date.parse(x.date)<=Date.now()).filter((n,i,a)=>a.findIndex(x=>x.title.split(' - ')[0]===n.title.split(' - ')[0])===i).slice(0,4);news=entries;if(!entries.length)throw Error()})
 ])
-checked=Date.now();busy=false
+let localResult=await local;checked=Date.now();busy=false
 let failed=['official releases','rates','local news'].filter((_,i)=>results[i].status==='rejected')
 let changed=before!==fingerprint()
 notice='Checked '+new Date().toLocaleTimeString('en-CA')+' · '+(failed.length===3?'No feeds reached':changed?'Data loaded':'No new observations')+(failed.length?' · Unavailable or retained from last check: '+failed.join(', '):' · Housing, rates & news loaded')
+if(localResult.slice(0,2).some(x=>x.status==='rejected'))notice+=' · Location data may be incomplete'
+if(localResult[2].status==='rejected')listingStatus={error:true}
 paint()
 if($('.title')&&!$('dialog[open]')&&!document.activeElement?.matches('input,textarea'))render()
 else if($('.title')){let el=$('.refreshState');if(el)el.innerHTML+=btn('Show latest','nav('+page+')')}
@@ -175,12 +245,6 @@ let key=name.startsWith('Calgary,')?'Calgary':name
 result[key]={...result[key],...values}
 }
 return result
-}
-C.city=v=>{if(Object.hasOwn(metros(),v)){city=v;page=0;render()}}
-const heading=()=>`<div class="line"><div><small>REAL ESTATE · ${city==='Calgary'?latest():'METRO COMPARISON'}</small><h1>${city==='Calgary'?'Calgary Analyzer':'Canadian markets'}</h1></div><div class="tools"><label>City <select aria-label="City" onchange="EquityClimbIntel.city(this.value)">${Object.keys(metros()).sort().map(n=>`<option ${n===city?'selected':''} value="${safe(n)}">${safe(n)}</option>`).join('')}</select></label>${btn(busy?'Checking…':'↻ Refresh','update(true)','refreshNow')}</div></div><div class="refreshState">${message()}</div>`
-function metroPage(){
-let m=metros()[city]
-return `<section><h2>${safe(city)}</h2><p>Regional comparison only. This market has no local resale, rent or strategy coverage yet.</p>${Object.entries(m).map(([key,[period,v,p]])=>card(key,{period,value:v,previous:p,...pickSource(key)})).join('')}${btn('Return to Calgary',"city('Calgary')",'primary')}</section>`
 }
 function pickSource(key){let r=feeds[metroSources[+['starts','completions'].includes(key)]];return {source:r.source,updated:r.updated}}
 
@@ -242,7 +306,7 @@ k=[5,4,3,4][g];size=h+1
 function body(){
 if(C.error||!C.data)return `<section>${C.error?'Market files could not be validated. '+btn('Retry','retry()'):'Loading Calgary data…'}</section>`
 
-return [()=>diagnosis()+`<div class="pair">${graph()+scores()}</div>`+context(),trends,()=>compare()+districts()+`<details><summary>Neighbourhood research watchlists</summary>${C.renderWatchlist()}</details>`+(document.querySelector('#view')?C.renderCommunities().split('<div class="ci-panel"><strong>District')[0]:''),rental,wider,()=>context()+outlook(),()=>diagnosis()+context()+districts()+C.renderScanner(),sources][page]()
+return [()=>diagnosis()+`<div class="pair">${graph()+scores()}</div>`+context(),trends,()=>compare()+mls()+districts()+`<details><summary>Neighbourhood research watchlists</summary>${C.renderWatchlist()}</details>`+(document.querySelector('#view')?C.renderCommunities().split('<div class="ci-panel"><strong>District')[0]:''),rental,()=>wider()+popCard(municipal.find(x=>x[0]==='4806016')),()=>context()+outlook(),()=>diagnosis()+context()+mls()+districts()+C.renderScanner(),sources][page]()
 }
 V.intelligence=()=>{
 setTimeout(()=>{if(!$('.title'))return;if(!C.data&&!C.error&&!C.loading)C.refresh();else if($('.plot'))C.plot();else if($('#ci-map'))C.loadGeo();auto()},0)
@@ -253,4 +317,5 @@ C.kind=t=>{C.type=t;end=0;saved=false;render()}
 window.addEventListener('resize',()=>{if($('.plot'))C.plot()})
 
 })();
+
 
