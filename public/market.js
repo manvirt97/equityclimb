@@ -20,7 +20,10 @@ const fields=[
 ['Sales-to-new-listings ratio','Sales divided by new listings × 100. A rise can strengthen sellers even while old stock remains.','Check total inventory before assuming a shortage.']]
 const fmt=(v,i)=>i===4?money(v):num(v)+(i===6?'%':i===5?' mo':i===3?' days':'')
 function series(){
-return C.history.history.map(r=>{
+let timeline=C.history.history.slice()
+for(let i=0;i<verified.all.length;i++)if(dateAt(i)>timeline.at(-1).date)timeline.push({date:dateAt(i)})
+
+return timeline.map(r=>{
 let i=(+r.date.slice(0,4)-2025)*12+Number(r.date.slice(5))-1
 let a=verified[C.type][i]||[r.sales,r.newListings,r.inventory,null,r[C.type==='all'?'benchmark':C.type]]
 let values=[...a,a[2]/a[0],100*a[0]/a[1]]
@@ -33,12 +36,12 @@ C.strategy=()=>$('.strategy').showModal()
 C.save=f=>{
 g=+f.goal.value;b=+f.budget.value;h=+f.horizon.value;C.type=f.kind.value;k=[5,4,3,4][g];end=0;size=h+1
 try{localStorage.ecMarketStrategy=JSON.stringify({g,b,h,t:C.type});warning=''}catch{warning='Storage unavailable. Strategy applies to this session only.'}
-$('.strategy').close();render()
+saved=true;page=0;district='All';$('.strategy').close();render();$('.title')?.scrollIntoView({block:'start'})
 }
 function editor(){return `<dialog class="strategy"><form onsubmit="event.preventDefault();EquityClimbIntel.save(this)"><h2>My Market Strategy</h2><label>I want to<select name="goal" onchange="this.form.querySelector('p').textContent=EquityClimbIntel.focus[this.value]">${opts(goals,g)}</select></label><p>${focus[g]}</p><label>Property type<select name="kind">${opts(types,C.type)}</select></label><label>Maximum budget (CAD)<input type="number" min="1" max="1000000000" name="budget" placeholder="No limit" value="${b||''}"></label><label>Time horizon<select name="horizon">${opts({3:'3 months',6:'6 months',12:'12 months'},h)}</select></label><small>Saved on this browser</small><div class="line">${btn('Cancel',"closeForm()")}<button class="primary">Save strategy</button></div></form></dialog>`}
 C.focus=focus;C.closeForm=()=>$('.strategy').close()
-const foot=()=>`<small>${link(src,'CREB report')} · ${C.data.lastOfficialMonth} · Updated ${C.history.metadata.dateRetrieved} · ${stale()?'Outdated':'Verified monthly tables'} · Ratios calculated</small>`
-const stale=()=>Date.now()-Date.parse(C.data.lastOfficialMonth+'-01')>75*86400000
+const foot=()=>`<small>${link(pub(),'CREB report')} · ${latest()} · Updated ${feeds.housing?.updated||C.history.metadata.dateRetrieved} · ${stale()?'Outdated':'Verified monthly tables'} · Ratios calculated</small>`
+const stale=()=>Date.now()-Date.parse(latest()+'-01')>75*86400000
 function diagnosis(){
 let rows=series(),a=rows.at(-1).v,p=rows.at(-13).v,q=rows.at(-1-h).v
 let change=i=>100*(a[i]/p[i]-1),loose=a[5]>p[5],weak=a[6]<p[6],dir=loose===weak?(loose?'Weakening':'Strengthening'):'Mixed',balance=a[5]<3?'Seller’s market':a[5]>5?'Buyer’s market':'Balanced',price=100*(a[4]/q[4]-1)
@@ -75,7 +78,7 @@ function see(i){idx=Math.min(size-1,Math.max(0,i));$('#read').textContent=rows[i
 see(idx);svg.onpointerdown=svg.onpointermove=e=>see(Math.round((e.clientX-svg.getBoundingClientRect().left-8)/(w-88)*(size-1)))
 svg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();see(idx+(e.key==='ArrowLeft'?-1:1))}}
 svg.onwheel=e=>{e.preventDefault();C.plot(k,size+Math.sign(e.deltaY)*3)}
-C.csv=()=>C.downloadText('Calgary-'+C.type+'.csv',['month,type,'+fields[k][0]+',source',...rows.map(r=>[r.date,C.type,r.v[k],r.official?src:C.history.metadata.sourceSecondary].join(','))].join('\n'),'text/csv')
+C.csv=()=>C.downloadText('Calgary-'+C.type+'.csv',['month,type,'+fields[k][0]+',source',...rows.map(r=>[r.date,C.type,r.v[k],r.official?pub():C.history.metadata.sourceSecondary].join(','))].join('\n'),'text/csv')
 }
 C.full=()=>{let d=$('dialog.graph');if(d.open)return d.close();d.append($('.plot'));d.onclose=()=>{$('.dock').append($('.plot'));C.plot()};d.showModal();C.plot()}
 const graph=()=>`<section class="dock"><div class="plot"></div></section><dialog class="graph"></dialog>`
@@ -94,7 +97,7 @@ return '<div><select aria-label="Community '+(i+1)+'" onchange="EquityClimbIntel
 }
 function districts(){
 let rows=C.data.districts.filter(x=>(!b||x.benchmark<=b)&&(C.type==='all'||C.type===x.type)&&(district==='All'||district===x.district)).sort((x,y)=>[y.monthsSupply-x.monthsSupply,x.benchmark-y.benchmark,x.monthsSupply-y.monthsSupply,y.yoyPct-x.yoyPct][g])
-return `<section><div class="line"><h3>District comparisons</h3><select aria-label="District" onchange="EquityClimbIntel.area(this.value)">${opts(Object.fromEntries(['All',...C.data.districts.map(x=>x.district)].map(x=>[x,x])),district)}</select></div><p>${['Most supply first for negotiation','Lowest entry price first. Check rents separately','Least competing supply first','Strongest annual price change first'][g]}. District figures cannot establish a neighbourhood’s value.</p>${foot()}<div class="ci-tablewrap"><table class="ci-table"><thead><tr><th>District</th><th>Type</th><th>Benchmark</th><th>Annual change</th><th>Months of supply</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.district}</td><td>${types[x.type]}</td><td>${money(x.benchmark)}</td><td>${pct(x.yoyPct)}</td><td>${x.monthsSupply}</td></tr>`).join('')}</tbody></table></div>${rows.length?'':'No matching benchmarks. Adjust the budget or type.'}</section>`
+return `<section><div class="line"><h3>District comparisons</h3><select aria-label="District" onchange="EquityClimbIntel.area(this.value)">${opts(Object.fromEntries(['All',...C.data.districts.map(x=>x.district)].map(x=>[x,x])),district)}</select></div><p>${['Most supply first for negotiation','Lowest entry price first. Check rents separately','Least competing supply first','Strongest annual price change first'][g]}. District figures cannot establish a neighbourhood’s value.</p><small>${link(src,'CREB districts')} · November 2026 snapshot</small><div class="ci-tablewrap"><table class="ci-table"><thead><tr><th>District</th><th>Type</th><th>Benchmark</th><th>Annual change</th><th>Months of supply</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.district}</td><td>${types[x.type]}</td><td>${money(x.benchmark)}</td><td>${pct(x.yoyPct)}</td><td>${x.monthsSupply}</td></tr>`).join('')}</tbody></table></div>${rows.length?'':'No matching benchmarks. Adjust the budget or type.'}</section>`
 }
 C.area=v=>{district=v;render()}
 
@@ -111,18 +114,142 @@ return `<section><h3>Financing and demand</h3><p>${focus[g]}</p>${[
 ['Housing starts','Unavailable','Units beginning construction. More starts may bring future competition. Check completion dates.','https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/housing-market-data/housing-starts-all-areas','CMHC']
 ].map(([name,v,def,url,s])=>`<details open><summary>${name}<b>${v}</b></summary><p>${def}</p><small>${link(url,s)} · Research snapshot ${C.data.asOf} · Prior comparison and other dates unavailable</small></details>`).join('')}</section>`}
 function outlook(){return `<section><h3>Next 6–12 months · Conditional scenarios</h3><p>${focus[g]} These scenarios carry no assigned odds.</p>${[['Bullish','If mortgage rates fall and sales grow faster than listings, prices could rise. Watch for falling months of supply.'],['Base case','If rates hold steady and listings keep pace with demand, price moves may stay modest. Compare the same month last year.'],['Bearish','If unemployment climbs and inventory builds, sellers may cut prices. Watch for longer selling times and rent incentives.']].map(([n,t])=>`<h4>${n}</h4><p>${t}</p>`).join('')}</section><details><summary>Original forecast assumptions and risk monitor</summary>${C.renderForecast()+C.renderRisks()}</details>`}
-function sources(){return `<section><h3>How to read the signals</h3>${foot()}<p>EquityClimb uses less than 3 months of supply for sellers, 3 through 5 for balance and over 5 for buyers. These are working thresholds. Annual supply increases favour buyers. Demand weakens when supply rises and sales per new listing fall, and strengthens when both reverse. Diverging directions are mixed. Uncertainty compares those signals and short versus annual price direction.</p><p>Monthly figures for January 2025 through November 2026 use CREB’s revised tables. Earlier periods use archived transcriptions. The original archive and backtests retain the earlier vintage. Reports older than 75 days from month start are flagged. Reload checks saved files only. Missing release dates remain unavailable.</p>${btn('Reload source files','retry()')}</section>${C.renderSources()}`}
-C.retry=()=>{C.error='';C.refresh();render()}
+function sources(){return `<section><h3>How to read the signals</h3>${foot()}<p>EquityClimb uses less than 3 months of supply for sellers, 3 through 5 for balance and over 5 for buyers. These are working thresholds. Annual supply increases favour buyers. Demand weakens when supply rises and sales per new listing fall, and strengthens when both reverse. Diverging directions are mixed. Uncertainty compares those signals and short versus annual price direction.</p><p>Monthly figures for January 2025 through ${latest()} use CREB’s revised tables. Earlier periods use archived transcriptions. The original archive and backtests retain the earlier vintage. Reports older than 75 days from month start are flagged. Official tables are checked twice daily at 13:27 and 22:27 UTC. Refresh reads the published result and checks rates and news. The original district matrix, survey and backtest are dated snapshots. Missing release dates remain unavailable.</p>${btn('Refresh','retry()')}</section>${C.renderSources()}`}
+
+let feeds={},rates={},news=[],checked=0,busy=false,notice='',city='Calgary',saved=false
+const safe=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const dateAt=i=>new Date(Date.UTC(2025,i,1)).toISOString().slice(0,7)
+const latest=()=>dateAt(verified.all.length-1)
+const pub=()=>feeds.housing?.source||src
+function ingest(d){
+let a=d.housing,year=Number(a.period.slice(0,4)),start=(year-2026)*12
+if(!/^20\d\d-(0[1-9]|1[012])$/.test(a.period)||a.period<latest()||start>verified.all.length||!/^https:\/\/www\.creb\.com\/Housing_Statistics\/documents\/\w+\.pdf$/.test(a.source))throw Error('Invalid vintage')
+for(let t of Object.keys(types)){
+let arr=a.rows[t]
+if(arr.length!==12+Number(a.period.slice(5))||arr.some(x=>x.length!==5||!x.every(n=>Number.isFinite(n)&&n>0)))throw Error('Incomplete market history')
+}
+for(let t of Object.keys(types))verified[t]=verified[t].slice(0,start).concat(a.rows[t])
+feeds=d
+for(let [name,parts] of Object.entries({net:['inflow','outflow'],international:['immigrants','temporary','emigration']})){
+let list=parts.map(k=>d[k])
+if(list.every(x=>x&&x.period===list[0].period)){
+const sum=k=>list.slice(0,-1).reduce((s,x)=>s+x[k],0)-list.at(-1)[k]
+feeds[name]={...list[0],value:sum('value'),previous:sum('previous')}
+}}
+}
+async function fetchJSON(path){
+let res=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(20000)})
+if(!res.ok)throw Error('Feed unavailable')
+return res.json()
+}
+function message(){return `<span role="status">${busy?'Checking releases, interest rates and news…':safe(notice||'Checking for updates…')}</span>`}
+function paint(){
+let el=$('.refreshState');if(el)el.innerHTML=message()
+let button=$('.refreshNow');if(button){button.disabled=busy;button.textContent=busy?'Checking…':'↻ Refresh'}
+}
+C.update=async(manual=false)=>{
+if(busy)return
+busy=true;paint()
+const fingerprint=()=>JSON.stringify([feeds,rates.policy?.value,rates.fiveYearPosted?.value,news.map(x=>x.title)]);const before=fingerprint()
+let results=await Promise.allSettled([
+fetchJSON('/data/calgary-updates.json').then(ingest),
+fetchJSON('/api/boc').then(r=>{if(!Number.isFinite(r.policy?.value)&&!Number.isFinite(r.fiveYearPosted?.value))throw Error();rates=r}),
+fetchJSON('/api/news?scope=local&category=realestate&city=Calgary&region=Alberta&country=CA').then(r=>{let entries=r.items.filter(x=>/^https:\/\//.test(x.link)&&/calgary|airdrie|cochrane|okotoks|chestermere/i.test(x.title+' '+x.description)&&Date.parse(x.date)>Date.now()-30*86400000&&Date.parse(x.date)<=Date.now()).slice(0,4);news=entries;if(!entries.length)throw Error()})
+])
+checked=Date.now();busy=false
+let failed=['official releases','rates','local news'].filter((_,i)=>results[i].status==='rejected')
+let changed=before!==fingerprint()
+notice='Checked '+new Date().toLocaleTimeString('en-CA')+' · '+(failed.length===3?'No feeds reached':changed?'Data loaded':'No new observations')+(failed.length?' · Unavailable or retained from last check: '+failed.join(', '):' · 3 feeds loaded')
+paint()
+if($('.title')&&!$('dialog[open]')&&!document.activeElement?.matches('input,textarea'))render()
+else if($('.title')){let el=$('.refreshState');if(el)el.innerHTML+=btn('Show latest','nav('+page+')')}
+}
+function auto(){if($('.title')&&Date.now()-checked>30*60000&&!document.hidden)C.update()}
+setInterval(auto,60000);document.addEventListener('visibilitychange',auto)
+const metroSources=['metros14100459','metros34100154']
+function metros(){
+let result={Calgary:{}}
+for(let k of metroSources)for(let [name,values] of Object.entries(feeds[k]?.cities||{})){
+let key=name.startsWith('Calgary,')?'Calgary':name
+result[key]={...result[key],...values}
+}
+return result
+}
+C.city=v=>{if(Object.hasOwn(metros(),v)){city=v;page=0;render()}}
+const heading=()=>`<div class="line"><div><small>REAL ESTATE · ${city==='Calgary'?latest():'METRO COMPARISON'}</small><h1>${city==='Calgary'?'Calgary Analyzer':'Canadian markets'}</h1></div><div class="tools"><label>City <select aria-label="City" onchange="EquityClimbIntel.city(this.value)">${Object.keys(metros()).sort().map(n=>`<option ${n===city?'selected':''} value="${safe(n)}">${safe(n)}</option>`).join('')}</select></label>${btn(busy?'Checking…':'↻ Refresh','update(true)','refreshNow')}</div></div><div class="refreshState">${message()}</div>`
+function metroPage(){
+let m=metros()[city]
+return `<section><h2>${safe(city)}</h2><p>Regional comparison only. This market has no local resale, rent or strategy coverage yet.</p>${Object.entries(m).map(([key,[period,v,p]])=>card(key,{period,value:v,previous:p,...pickSource(key)})).join('')}${btn('Return to Calgary',"city('Calgary')",'primary')}</section>`
+}
+function pickSource(key){let r=feeds[metroSources[+['starts','completions'].includes(key)]];return {source:r.source,updated:r.updated}}
+
+
+const labels={
+jobless:['Unemployment rate','Share of the labour force without work and seeking a job. A rise can weaken purchasing power.'],
+employment:['Employment rate','Share of residents aged 15+ working. Rising employment can support household demand.'],
+starts:['Housing starts','Homes entering construction. A larger pipeline may mean more future competition.'],
+completions:['Completions','Homes finished this month. Some were already sold or leased.'],
+population:['Population','Residents at quarter start. People and households grow at different rates.'],
+net:['Net interprovincial migration','Arrivals from other provinces and territories less departures. A positive balance adds potential households.'],
+inflow:['Moved into Alberta','People arriving from elsewhere in Canada.'],
+outflow:['Left Alberta','People moving to another province or territory.'],
+immigrants:['Immigrants','New permanent residents. Some already lived in Alberta.'],
+temporary:['Net non-permanent residents','Change in temporary resident numbers. A decline can soften rental demand.'],
+emigration:['Net emigration','Emigrants less returning emigrants.'],
+international:['Net international migration','Immigrants plus net non-permanent residents less net emigration.']}
+function card(key,v=feeds[key]){
+let [title,explain]=labels[key],lab=['jobless','employment'].includes(key),quarter=!lab&&!['population','starts','completions'].includes(key)
+if(!v)return `<p>${title} · Unavailable</p>`
+let period=quarter?v.period.slice(0,4)+' Q'+Math.ceil(+v.period.slice(5,7)/3):v.period,unit=lab?'%':''
+return `<details><summary>${title}<b>${num(v.value)}${unit}</b></summary><p>${explain} A year earlier, ${num(v.previous)}${unit}. Change ${num(v.value-v.previous)}${lab?' percentage points':''}.</p><small>${link(v.source,'Statistics Canada')} · ${safe(period)} · Updated ${safe(v.updated)} · ${lab?'Seasonally adjusted 3-month average':quarter?'Quarterly estimate':key==='population'?'Estimate':'CMHC monthly units'}</small></details>`
+}
+function ratesHTML(){
+return ['policy','fiveYearPosted','bond5'].map((t,i)=>{
+let x=rates[t],name=['Policy rate','5-year posted mortgage rate','5-year Canada bond yield'][i]
+return `<details><summary>${name}<b>${Number.isFinite(x?.value)?num(x.value)+'%':'Unavailable'}</b></summary><p>${['Influences variable borrowing costs.','A posted benchmark. Your negotiated payment can differ.','A funding reference for fixed rates. Lender spreads can change.'][i]} ${Number.isFinite(x?.change)?'Last reported move '+num(x.change)+' percentage points.':''}</p><small>${link('https://www.bankofcanada.ca/rates/','Bank of Canada')} · ${safe(x?.date||'Date unavailable')}</small></details>`
+}).join('')
+}
+function headlines(){
+return `<h3>Calgary area news</h3><small>Recent reporting · Context only. Confirm changes with official releases.</small>${news.length?news.map(n=>`<p>${link(safe(n.link),safe(n.title))}<small>${safe(n.source)} · ${new Date(n.date).toLocaleDateString('en-CA')}</small></p>`).join(''):'<p>No recent local coverage returned.</p>'}`
+}
+function wider(){
+return `<div class="pair"><section><h3>Calgary metro</h3>${['jobless','employment','starts','completions'].map(k=>card(k)).join('')}<h3>Canadian financing</h3>${ratesHTML()}</section><section><h3>Alberta population & migration</h3><small>Provincial context. Flows are components of population growth, so they are never counted twice.</small>${['population','net','inflow','outflow','international','immigrants','temporary','emigration'].map(k=>card(k)).join('')}</section></div><section>${headlines()}</section>`
+}
+function context(){
+let {net,international,jobless,completions}=feeds
+let info=[]
+if(net&&international&&net.period===international.period){
+let total=net.value+international.value,prev=net.previous+international.previous
+info.push(`Alberta ${net.period.slice(0,4)} Q${Math.ceil(+net.period.slice(5,7)/3)} · Net moves from other provinces and territories (${num(net.value)}) plus international migration (${num(international.value)}) totalled ${num(total)}, versus ${num(prev)} a year earlier. ${total<prev?'Migration provided less support for housing demand.':'Migration support held up.'} Calgary’s share is unknown.`)}
+if(jobless)info.push(`Calgary metro unemployment ${jobless.value<jobless.previous?'fell':jobless.value>jobless.previous?'rose':'held steady'} from ${num(jobless.previous)}% to ${num(jobless.value)}% year over year (${jobless.period}). ${jobless.value<jobless.previous?'That may support purchasing power.':'Watch income and financing risk.'}`)
+if(completions)info.push(`${num(completions.value)} homes finished in ${completions.period} (${pct(100*(completions.value/completions.previous-1))} annually). ${completions.value>completions.previous?'Check nearby new-build incentives.':'Check whether resale inventory offsets the slower pipeline.'}`)
+return `<section><div class="line"><h3>What else is moving demand?</h3>${btn('Explore factors & news','nav(4)')}</div>${info.map(x=>`<p>${x}</p>`).join('')||'<p>Regional indicators unavailable.</p>'}${news.length?link(safe(news[0].link),safe(news[0].title)):''}<small>Statistics Canada · ${news.length?'News is context only · ':''}Market balance measures resale supply. These factors qualify the outlook.</small></section>`
+}
+function personal(){
+let a=series().at(-1).v,price=b||a[4],fit=C.data.districts.filter(x=>(C.type==='all'||x.type===C.type)&&(!b||x.benchmark<=b)&&(district==='All'||district===x.district))
+let rate=rates.fiveYearPosted?.value,monthly=p=>{let r=(1+p/200)**(1/6)-1;return money(.8*price*r/(1-(1+r)**-300))}
+let payments=Number.isFinite(rate)&&rate>0?`${monthly(rate)}/mo at ${num(rate)}% posted, ${monthly(rate+1)}/mo at one point higher. 20% down, 25 years, principal and interest only. Bank of Canada · ${safe(rates.fiveYearPosted.date)}.`:'Posted rate unavailable. Verify a lender quote.'
+let decision=[payments,`At ${money(price)}, every $100/month of rent changes annual gross yield by ${num(120000/price)} percentage points. ${payments}`,`Comparable homes took ${a[3]} days on average to sell. Budget for carrying costs if yours takes longer.`,`Over ${h} months, the benchmark moved ${pct(100*(a[4]/series().at(-1-h).v[4]-1))}. Watch whether supply moves with it.`][g]
+return `<div class="advice"><strong>${saved&&!warning?'Strategy saved · ':''}${goals[g]} · ${types[C.type]} · ${h} months</strong><p>${b?money(b)+' limit · '+money(Math.abs(a[4]-b))+(a[4]>b?' above budget':' under or at budget'):'Using the '+money(price)+' benchmark'} · ${fit.length} matching district/type benchmarks (${C.data.lastOfficialMonth})</p><p>${decision}</p>${btn('Compare districts','nav(2)')} ${g===1?btn('Model this price','model()'):btn('Decision Centre','nav(6)')}</div>`
+}
+C.model=()=>{C.price=b||series().at(-1).v[4];C.nav(3)}
+
+
+C.retry=()=>{if(C.error||!C.data){C.error='';C.refresh()}C.update(true)}
+k=[5,4,3,4][g];size=h+1
+
 function body(){
 if(C.error||!C.data)return `<section>${C.error?'Market files could not be validated. '+btn('Retry','retry()'):'Loading Calgary data…'}</section>`
-if(C.data.lastOfficialMonth!=='2026-11')return '<section>New snapshot available. Revised comparison tables need review.</section>'+C.panel()+sources()
-return [()=>diagnosis()+`<div class="pair">${graph()+scores()}</div>`,trends,()=>compare()+districts()+`<details><summary>Neighbourhood research watchlists</summary>${C.renderWatchlist()}</details>`+(document.querySelector('#view')?C.renderCommunities().split('<div class="ci-panel"><strong>District')[0]:''),rental,economic,outlook,()=>diagnosis()+districts()+C.renderScanner(),sources][page]()
+
+return [()=>diagnosis()+`<div class="pair">${graph()+scores()}</div>`+context(),trends,()=>compare()+districts()+`<details><summary>Neighbourhood research watchlists</summary>${C.renderWatchlist()}</details>`+(document.querySelector('#view')?C.renderCommunities().split('<div class="ci-panel"><strong>District')[0]:''),rental,wider,()=>context()+outlook(),()=>diagnosis()+context()+districts()+C.renderScanner(),sources][page]()
 }
 V.intelligence=()=>{
-setTimeout(()=>{if(!$('.title'))return;if(!C.data&&!C.error&&!C.loading)C.refresh();else if($('.plot'))C.plot();else if($('#ci-map'))C.loadGeo()},0)
-return `<div class="ci-root mi"><div class="line title"><div><small>CALGARY, AB &nbsp; / &nbsp; ${C.data?.lastOfficialMonth||'RESIDENTIAL'}</small><h1>Market Intelligence</h1></div><div class="tools"><select aria-label="Property type" onchange="EquityClimbIntel.kind(this.value)">${opts(types,C.type)}</select>${btn('My Market Strategy','strategy()','primary')}</div></div>${editor()}<small>${goals[g]} · ${h} months · ${b?money(b):'No budget limit'} ${warning}</small><div class="menu">${tabs.map((t,i)=>btn(t,`nav(${i})`,i===page?'chosen':'')).join('')}</div>${body()}<small>EquityClimb · Calgary research · CAD · ${btn('Sources & methodology','nav(7)')}</small></div>`
+setTimeout(()=>{if(!$('.title'))return;if(!C.data&&!C.error&&!C.loading)C.refresh();else if($('.plot'))C.plot();else if($('#ci-map'))C.loadGeo();auto()},0)
+if(city!=='Calgary')return `<div class="ci-root mi"><div class="title">${heading()}</div>${metroPage()}</div>`
+return `<div class="ci-root mi"><div class="title">${heading()}</div><div class="line"><div class="tools"><select aria-label="Property type" onchange="EquityClimbIntel.kind(this.value)">${opts(types,C.type)}</select>${btn('My Market Strategy','strategy()','primary')}</div></div>${editor()}<small>${goals[g]} · ${h} months · ${b?money(b):'No budget limit'} ${warning}</small><div class="menu">${tabs.map((t,i)=>btn(t,`nav(${i})`,i===page?'chosen':'')).join('')}</div>${C.data&&[0,6].includes(page)?personal():''}${body()}<small>EquityClimb · Calgary research · CAD · ${btn('Sources & methodology','nav(7)')}</small></div>`
 }
-C.kind=t=>{C.type=t;end=0;render()}
+C.kind=t=>{C.type=t;end=0;saved=false;render()}
 window.addEventListener('resize',()=>{if($('.plot'))C.plot()})
 
 })();
+
