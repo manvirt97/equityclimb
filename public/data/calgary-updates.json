@@ -1816,6 +1816,12 @@
   "news": {
     "items": [
       {
+        "date": "2027-01-01T22:04:00+00:00",
+        "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNSUp1SnZmamdweEwzMlg4WmlKZGpQYVFFMWk0U2xXVTI5NFY5YmdfNXZKSUMxa2pSMDM0WmFVRzc5TDhTN0E2My1GMi1WaGMzN2pNbDJPQ0FGdjNOVzM2clV3T05vNEtwZ0VNclI5eko3a1hZNEotR2NFQnMxMDA1Z0pOWUszNzRqRFhSV3FnN3EyQ1JmSVVPanJZUW5vRGsyQXJ5MWZDdUlKRG5Oa1lFZ3ZxSG5NVXRYTnRKM3hIWEN2NUtGNGFuVWhPbHRiY0tQX2x6TTdWakp2QmtWVm5LYW9HaUJtRjBTTmtFblgwVGZTU01EYVg0eFpCdzJKZGdIQXhlTlNZdlZiZmZH?oc=5",
+        "source": "WBOC TV",
+        "title": "Calgary Real Estate Lawyer: Legal Contract Review Service For Homebuyers Expand - WBOC TV"
+      },
+      {
         "date": "2026-12-17T14:08:00+00:00",
         "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5SR2J2ZjZyZmh2SWptUnBDU0EyOU1yWS11OUtWSzdhWDRQOEZUNC0tY2FfNUdMdnIxeGNla0pYMUpyVFhpUHhCekRxSDlZUUJOWnBhdzNkbnl5NHZPV1Q5TU4tRUVHX3RQREdZSS1TUFpSNTlXZ3J5Q25xdw?oc=5",
         "source": "Yahoo News Canada",
@@ -1841,12 +1847,6 @@
       },
       {
         "date": "2026-12-14T08:00:00+00:00",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQ0o3bFNmbkU1N3czT2s3TjZZVXVGRk1LSDQwbS1md2tLdXlRMFhIODVWbVNxc05rVkswUkNJamViVzJrZmk0YWg2Zl9sT3FydmNuLVNRQkMtbENKeE5qTUZyQzBwN2loUEVud3YwWG1xSkpDUG9jU2dOQ3B1WVNTY3I1dkVITi01RnpkeVBEVE1VUUhtemxvUW1xY09kUWx6?oc=5",
-        "source": "Microsoft",
-        "title": "Calgary Drop-In Centre connects people to stable housing faster with Dynamics 365 and Microsoft Power Platform - Microsoft"
-      },
-      {
-        "date": "2026-12-14T08:00:00+00:00",
         "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQMDlRTDVzYlVIaXgtaHRkb3VkVjg2RndSbjE2QmFJZmRkTU8tODVNV1BYcUUwM1l5Mm5mYlpYWUl0OHo0SmVWaVhGWE9TakFMbEF0UmRyQndhQ0MzTmRhblBTeWliY1pYeTFyOUptMG9kZkN5WDNabG1hSk4xZkl1OVpFNXhRVEk?oc=5",
         "source": "CBC",
         "title": "Thousands of new apartment units send Calgary's vacancy rate surging in renter's market - CBC"
@@ -1864,7 +1864,7 @@
         "title": "Calgary approves housing development for Indigenous women and children fleeing violence - CJWE"
       }
     ],
-    "period": "2026-12-17",
+    "period": "2027-01-01",
     "updated": "2027-01-01"
   },
   "outflow": {
