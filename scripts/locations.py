@@ -1,6 +1,6 @@
 import csv,io,zipfile,urllib.request,json,pathlib,re,subprocess
 def read(url):
-    with urllib.request.urlopen(url,timeout=90) as r:return r.read()
+    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"EquityClimb/1.0 Calgary public statistics"}),timeout=90) as r:return r.read()
 def save(name,data):
     pathlib.Path('public/data/'+name+'.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
 def places():
