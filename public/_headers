@@ -9,3 +9,7 @@
   Cache-Control: no-store
 /ec-pwa-update.js
   Cache-Control: no-cache, max-age=0, must-revalidate
+
+/data/calgary-updates.json
+  Access-Control-Allow-Origin: https://equityclimb-calgary-intelligence.immensefort256.chatgpt.site
+  Cache-Control: no-store

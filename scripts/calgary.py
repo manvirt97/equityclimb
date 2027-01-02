@@ -70,7 +70,7 @@ def housing():
     month=today.replace(day=1)-dt.timedelta(days=1)
     for _ in range(3):
         period=month.strftime("%Y-%m")
-        if period<=data.get("housing",{}).get("period",""):return
+        if period<data.get("housing",{}).get("period",""):return
         url="https://www.creb.com/Housing_Statistics/documents/"+month.strftime("%m_%Y")+"_Calgary_Monthly_Stats_Package.pdf"
         try:
             raw=fetch(url)
@@ -114,7 +114,7 @@ def headlines():
         published=parsedate_to_datetime(item.findtext('pubDate')).isoformat()
         items.append(dict(title=title,source=item.findtext('source','Google News'),date=published,link=url))
     items.sort(key=lambda a:a['date'],reverse=True)
-    if items:data.pop('news',None);put('news',dict(period=items[0]['date'][:10],items=items[:8]))
+    if items:put('news',dict(period=items[0]['date'][:10],items=items[:8]))
 try:headlines()
 except Exception as e:print('News unavailable',type(e).__name__)
 

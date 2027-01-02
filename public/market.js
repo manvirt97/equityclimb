@@ -114,7 +114,7 @@ return `<section><h3>Financing and demand</h3><p>${focus[g]}</p>${[
 ['Housing starts','Unavailable','Units beginning construction. More starts may bring future competition. Check completion dates.','https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/housing-market-data/housing-starts-all-areas','CMHC']
 ].map(([name,v,def,url,s])=>`<details open><summary>${name}<b>${v}</b></summary><p>${def}</p><small>${link(url,s)} · Research snapshot ${C.data.asOf} · Prior comparison and other dates unavailable</small></details>`).join('')}</section>`}
 function outlook(){return `<section><h3>Next 6–12 months · Conditional scenarios</h3><p>${focus[g]} These scenarios carry no assigned odds.</p>${[['Bullish','If mortgage rates fall and sales grow faster than listings, prices could rise. Watch for falling months of supply.'],['Base case','If rates hold steady and listings keep pace with demand, price moves may stay modest. Compare the same month last year.'],['Bearish','If unemployment climbs and inventory builds, sellers may cut prices. Watch for longer selling times and rent incentives.']].map(([n,t])=>`<h4>${n}</h4><p>${t}</p>`).join('')}</section><details><summary>Original forecast assumptions and risk monitor</summary>${C.renderForecast()+C.renderRisks()}</details>`}
-function sources(){return `<section><h3>How to read the signals</h3>${foot()}<p>EquityClimb uses less than 3 months of supply for sellers, 3 through 5 for balance and over 5 for buyers. These are working thresholds. Annual supply increases favour buyers. Demand weakens when supply rises and sales per new listing fall, and strengthens when both reverse. Diverging directions are mixed. Uncertainty compares those signals and short versus annual price direction.</p><p>Monthly figures for January 2025 through ${latest()} use CREB’s revised tables. Earlier periods use archived transcriptions. The original archive and backtests retain the earlier vintage. Reports older than 75 days from month start are flagged. Official tables are checked twice daily at 13:27 and 22:27 UTC. Refresh reads the published result and checks rates and news. The original district matrix, survey and backtest are dated snapshots. Missing release dates remain unavailable.</p>${btn('Refresh','retry()')}</section>${C.renderSources()}`}
+function sources(){return `<section><h3>How to read the signals</h3>${foot()}<p>EquityClimb uses less than 3 months of supply for sellers, 3 through 5 for balance and over 5 for buyers. These are working thresholds. Annual supply increases favour buyers. Demand weakens when supply rises and sales per new listing fall, and strengthens when both reverse. Diverging directions are mixed. Uncertainty compares those signals and short versus annual price direction.</p><p>Monthly figures for January 2025 through ${latest()} use CREB’s revised tables. Earlier periods use archived transcriptions. The original archive and backtests retain the earlier vintage. Reports older than 75 days from month start are flagged. Official tables are checked twice daily at 13:27 and 22:27 UTC. Refresh reads the published releases and news, and checks rates directly. The original district matrix, survey and backtest are dated snapshots. Missing release dates remain unavailable.</p>${btn('Refresh','retry()')}</section>${C.renderSources()}`}
 
 let feeds={},rates={},news=[],checked=0,busy=false,notice='',city='Calgary',saved=false
 const safe=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -138,7 +138,7 @@ feeds[name]={...list[0],value:sum('value'),previous:sum('previous')}
 }}
 }
 async function fetchJSON(path){
-let res=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(20000)})
+let res=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(12000)})
 if(!res.ok)throw Error('Feed unavailable')
 return res.json()
 }
@@ -151,15 +151,16 @@ C.update=async(manual=false)=>{
 if(busy)return
 busy=true;paint()
 const fingerprint=()=>JSON.stringify([feeds,rates.policy?.value,rates.fiveYearPosted?.value,news.map(x=>x.title)]);const before=fingerprint()
+let release=fetchJSON('/data/calgary-updates.json')
 let results=await Promise.allSettled([
-fetchJSON('/data/calgary-updates.json').then(ingest),
+release.then(ingest),
 fetchJSON('/api/boc').then(r=>{if(!Number.isFinite(r.policy?.value)&&!Number.isFinite(r.fiveYearPosted?.value))throw Error();rates=r}),
-fetchJSON('/api/news?scope=local&category=realestate&city=Calgary&region=Alberta&country=CA').then(r=>{let entries=r.items.filter(x=>/^https:\/\//.test(x.link)&&/calgary|airdrie|cochrane|okotoks|chestermere/i.test(x.title+' '+x.description)&&Date.parse(x.date)>Date.now()-30*86400000&&Date.parse(x.date)<=Date.now()).slice(0,4);news=entries;if(!entries.length)throw Error()})
+release.then(d=>{let entries=(d.news?.items||[]).filter(x=>/^https:\/\//.test(x.link)&&/calgary|airdrie|cochrane|okotoks|chestermere/i.test(x.title+' '+x.description)&&Date.parse(x.date)>Date.now()-30*86400000&&Date.parse(x.date)<=Date.now()).filter((n,i,a)=>a.findIndex(x=>x.title.split(' - ')[0]===n.title.split(' - ')[0])===i).slice(0,4);news=entries;if(!entries.length)throw Error()})
 ])
 checked=Date.now();busy=false
 let failed=['official releases','rates','local news'].filter((_,i)=>results[i].status==='rejected')
 let changed=before!==fingerprint()
-notice='Checked '+new Date().toLocaleTimeString('en-CA')+' · '+(failed.length===3?'No feeds reached':changed?'Data loaded':'No new observations')+(failed.length?' · Unavailable or retained from last check: '+failed.join(', '):' · 3 feeds loaded')
+notice='Checked '+new Date().toLocaleTimeString('en-CA')+' · '+(failed.length===3?'No feeds reached':changed?'Data loaded':'No new observations')+(failed.length?' · Unavailable or retained from last check: '+failed.join(', '):' · Housing, rates & news loaded')
 paint()
 if($('.title')&&!$('dialog[open]')&&!document.activeElement?.matches('input,textarea'))render()
 else if($('.title')){let el=$('.refreshState');if(el)el.innerHTML+=btn('Show latest','nav('+page+')')}
@@ -210,7 +211,7 @@ return `<details><summary>${name}<b>${Number.isFinite(x?.value)?num(x.value)+'%'
 }).join('')
 }
 function headlines(){
-return `<h3>Calgary area news</h3><small>Recent reporting · Context only. Confirm changes with official releases.</small>${news.length?news.map(n=>`<p>${link(safe(n.link),safe(n.title))}<small>${safe(n.source)} · ${new Date(n.date).toLocaleDateString('en-CA')}</small></p>`).join(''):'<p>No recent local coverage returned.</p>'}`
+return `<h3>Calgary area news</h3><small>Headlines checked twice daily · Context only. Confirm changes with official releases.</small>${news.length?news.map(n=>`<p>${link(safe(n.link),safe(n.title))}<small>${safe(n.source)} · ${new Date(n.date).toLocaleDateString('en-CA')}</small></p>`).join(''):'<p>No recent local coverage returned.</p>'}`
 }
 function wider(){
 return `<div class="pair"><section><h3>Calgary metro</h3>${['jobless','employment','starts','completions'].map(k=>card(k)).join('')}<h3>Canadian financing</h3>${ratesHTML()}</section><section><h3>Alberta population & migration</h3><small>Provincial context. Flows are components of population growth, so they are never counted twice.</small>${['population','net','inflow','outflow','international','immigrants','temporary','emigration'].map(k=>card(k)).join('')}</section></div><section>${headlines()}</section>`
