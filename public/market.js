@@ -111,7 +111,7 @@ return `<div class="localCard"><select aria-label="Community ${i+1}" onchange="E
 <small>${categories[assessmentGroup]}</small><h2>${value?money(value):'No published median'}</h2>
 ${value?`<small>${num(rec[assessmentGroup][0])} taxable accounts ${b?' · '+money(Math.abs(value-b))+(value>b?' above budget':' below or at budget'):''}</small>`:`<small>${Object.keys(rec).length?'Choose another assessment category.':'No row in this City report. Check the district table or add your own sales.'}</small>`}
 ${Object.entries(categories).filter(([k])=>k!==assessmentGroup&&rec[k]).map(([k,t])=>`<div class="line"><span>${t}</span><b>${money(rec[k][1])}</b></div>`).join('')}
-${rows.length?`<p>Imported median sale <b>${median(rows)}</b> · ${rows.length} matching records across supplied dates, unverified.</p>`:''}</div>`
+${rows.length?`<p>Imported median sale <b>${median(rows)}</b> · ${rows.length} matching records across supplied dates, unverified.</p>`:''}${publicAsks(n,i)}</div>`
 }).join('')}</div>
 ${values.every(Boolean)&&picks[0]!==picks[1]?`<p><strong>${values[0]===values[1]?'Same median':safe(picks[values[0]<values[1]?0:1])+' is '+money(Math.abs(values[1]-values[0]))+' lower'}</strong> · Differences in home size, age and mix can explain the gap.</p>`:''}
 <small>${assessed.source?link(assessed.source,'City assessment report'):'Assessment report pending'} · ${btn('Import sold comparables','nav(6)')} for actual sale prices filtered by strategy.</small></section>`
@@ -152,6 +152,44 @@ if(!city)return `<section><h2>${provinces[province]}</h2><p>Choose a city above.
 if(match)m=metros()[match]
 return popCard(place)+`<section><h2>${safe(match|| (place?municipalName(place[1]):city))}</h2><p>Regional comparison only. ${m?'The figures below cover the wider metro area.':'Local labour, construction and sale data are outside this release.'}</p>${Object.entries(m||{}).map(([key,[period,v,p]])=>card(key,{period,value:v,previous:p,...pickSource(key)})).join('')}${btn('Return to Calgary',"city('Calgary')",'primary')}</section>`
 }
+const askKey='ecCalgaryAsks1'
+let asks=[],askError=''
+const validLink=url=>typeof url==='string'&&/^https:\/\/[^/\s]+\//i.test(url)&&url.length<=2000
+try{asks=JSON.parse(localStorage[askKey]||'[]').filter(x=>validLink(x.url)&&Number.isSafeInteger(x.price)&&x.price>0&&Number.isFinite(x.time)&&Number.isFinite(x.first))}catch{}
+function storeAsks(next){
+try{localStorage[askKey]=JSON.stringify(next);askError=''}catch{askError='Browser storage unavailable. Changes apply to this session only.'}
+asks=next;render()
+}
+C.dropAsk=index=>storeAsks(asks.filter((_,i)=>i!==index))
+C.addAsk=(i,f)=>{
+let url
+try{
+const u=new URL(f.listing.value.trim())
+if(u.protocol!=='https:'||u.username||u.password)throw Error()
+u.hash='';url=u.href
+if(!validLink(url))throw Error()
+}catch{f.listing.setCustomValidity('Enter a complete https:// listing link.');f.listing.reportValidity();return}
+const price=Number(f.ask.value.replace(/[$,\s]/g,''))
+if(!Number.isSafeInteger(price)||price<1||price>1000000000){f.ask.setCustomValidity('Enter a whole dollar amount.');f.ask.reportValidity();return}
+const old=asks.find(x=>x.url===url)
+storeAsks([{url,price,first:old?.first||price,n:picks[i],time:Date.now()},...asks.filter(x=>x.url!==url)])
+}
+function publicAsks(n,i){
+const direct=['Brentwood','Varsity'].includes(n)
+const search='https://www.google.com/search?q='+encodeURIComponent('site:realtor.ca/ab/calgary/ "'+n+'" Calgary homes for sale')
+const url=direct?'https://www.realtor.ca/ab/calgary/'+n.toLowerCase()+'/real-estate':search
+const rows=asks.filter(x=>x.n===n),recent=rows.filter(x=>Date.now()-x.time<30*86400000)
+return `<hr><p>${link(url,direct?'Browse '+safe(n)+' on REALTOR.ca':'Search REALTOR.ca via Google · '+safe(n))}</p>
+<strong>My asking prices</strong>
+${recent.length?`<p>${median(recent.map(x=>x.price).sort((a,b)=>a-b))} median · ${recent.length} saved in 30 days${b?' · '+recent.filter(x=>x.price<=b).length+' within budget':''}</p>`:''}
+<small>Personal sample across property types. Check availability at the source. Save the same URL again to track a price change.</small>
+<form onsubmit="event.preventDefault();EquityClimbIntel.addAsk(${i},this)" style="display:grid;gap:8px;margin:12px 0">
+<input name="listing" type="url" required maxlength="2000" placeholder="https://… listing link" aria-label="Listing link ${i+1}" oninput="this.setCustomValidity('')">
+<input name="ask" required inputmode="numeric" placeholder="Asking price (CAD)" aria-label="Asking price ${i+1}" oninput="this.setCustomValidity('')">
+<button>Save asking price</button></form><small>${askError||'Saved on this browser only. No automatic price checks.'}</small>
+${rows.map(x=>`<div class="line">${link(safe(x.url),money(x.price))}<small>${safe(new Date(x.time).toLocaleDateString('en-CA'))}${recent.includes(x)?'':' · over 30 days old'}${x.price!==x.first?' · '+pct((x.price/x.first-1)*100)+' since first save':''}${b?' · '+(x.price>b?'over':'within')+' budget':''}</small><button onclick="EquityClimbIntel.dropAsk(${asks.indexOf(x)})">Remove</button></div>`).join('')}`
+}
+
 function mls(){
 const d=listingStatus?.ddf
 return `<section class="mls"><div class="line"><h3>MLS® listings · Calgary</h3><strong>${d?.publicEnabled?'DDF® enabled':d?.credentialsPresent?'Display approval pending':d?'DDF® disconnected':listingStatus?.error?'Status unavailable':'Checking feed status'}</strong></div><p>${d?.publicEnabled?'Participating brokerages only. Open Real Estate to view listings with their attribution.':d?'Live asking prices require an approved REALTOR.ca feed. Imported sales and municipal assessments are shown separately.':'Live listing access has not been confirmed.'}</p>${typeof V.homes==='function'?btn('Open Real Estate',"homesPage()"):''} ${link('https://www.realtor.ca/ab/calgary/real-estate','View Calgary on REALTOR.ca')} · ${link('https://support.crea.ca/DDF/Home/reaw','CREA feed access')}</section>`
@@ -237,7 +275,7 @@ else if($('.title')){let el=$('.refreshState');if(el)el.innerHTML+=btn('Show lat
 }
 function auto(){if($('.title')&&Date.now()-checked>30*60000&&!document.hidden)C.update()}
 setInterval(auto,60000);document.addEventListener('visibilitychange',auto)
-const metroSources=['metros14100459','metros34100154']
+const metroSources=['metros14100459','metros34100154','metros34100149']
 function metros(){
 let result={Calgary:{}}
 for(let k of metroSources)for(let [name,values] of Object.entries(feeds[k]?.cities||{})){
@@ -246,12 +284,14 @@ result[key]={...result[key],...values}
 }
 return result
 }
-function pickSource(key){let r=feeds[metroSources[+['starts','completions'].includes(key)]];return {source:r.source,updated:r.updated}}
+function pickSource(key){let r=feeds[metroSources[['absorbed','unabsorbed'].includes(key)?2:+['starts','completions'].includes(key)]];return {source:r.source,updated:r.updated}}
 
 
 const labels={
 jobless:['Unemployment rate','Share of the labour force without work and seeking a job. A rise can weaken purchasing power.'],
 employment:['Employment rate','Share of residents aged 15+ working. Rising employment can support household demand.'],
+unabsorbed:['Completed homes still available','Completed new homes still unabsorbed at month end. More unsold units can give buyers room to negotiate with builders.'],
+absorbed:['New homes taken up','Completed homes absorbed during the month, including earlier presales counted at completion. Compare with remaining stock before judging demand.'],
 starts:['Housing starts','Homes entering construction. A larger pipeline may mean more future competition.'],
 completions:['Completions','Homes finished this month. Some were already sold or leased.'],
 population:['Population','Residents at quarter start. People and households grow at different rates.'],
@@ -263,7 +303,7 @@ temporary:['Net non-permanent residents','Change in temporary resident numbers. 
 emigration:['Net emigration','Emigrants less returning emigrants.'],
 international:['Net international migration','Immigrants plus net non-permanent residents less net emigration.']}
 function card(key,v=feeds[key]){
-let [title,explain]=labels[key],lab=['jobless','employment'].includes(key),quarter=!lab&&!['population','starts','completions'].includes(key)
+let [title,explain]=labels[key],lab=['jobless','employment'].includes(key),quarter=!lab&&!['population','starts','completions','unabsorbed','absorbed'].includes(key)
 if(!v)return `<p>${title} · Unavailable</p>`
 let period=quarter?v.period.slice(0,4)+' Q'+Math.ceil(+v.period.slice(5,7)/3):v.period,unit=lab?'%':''
 return `<details><summary>${title}<b>${num(v.value)}${unit}</b></summary><p>${explain} A year earlier, ${num(v.previous)}${unit}. Change ${num(v.value-v.previous)}${lab?' percentage points':''}.</p><small>${link(v.source,'Statistics Canada')} · ${safe(period)} · Updated ${safe(v.updated)} · ${lab?'Seasonally adjusted 3-month average':quarter?'Quarterly estimate':key==='population'?'Estimate':'CMHC monthly units'}</small></details>`
@@ -278,7 +318,7 @@ function headlines(){
 return `<h3>Calgary area news</h3><small>Headlines checked twice daily · Context only. Confirm changes with official releases.</small>${news.length?news.map(n=>`<p>${link(safe(n.link),safe(n.title))}<small>${safe(n.source)} · ${new Date(n.date).toLocaleDateString('en-CA')}</small></p>`).join(''):'<p>No recent local coverage returned.</p>'}`
 }
 function wider(){
-return `<div class="pair"><section><h3>Calgary metro</h3>${['jobless','employment','starts','completions'].map(k=>card(k)).join('')}<h3>Canadian financing</h3>${ratesHTML()}</section><section><h3>Alberta population & migration</h3><small>Provincial context. Flows are components of population growth, so they are never counted twice.</small>${['population','net','inflow','outflow','international','immigrants','temporary','emigration'].map(k=>card(k)).join('')}</section></div><section>${headlines()}</section>`
+return `<div class="pair"><section><h3>Calgary metro</h3>${['jobless','employment','starts','completions','unabsorbed','absorbed'].map(k=>card(k)).join('')}<h3>Canadian financing</h3>${ratesHTML()}</section><section><h3>Alberta population & migration</h3><small>Provincial context. Flows are components of population growth, so they are never counted twice.</small>${['population','net','inflow','outflow','international','immigrants','temporary','emigration'].map(k=>card(k)).join('')}</section></div><section>${headlines()}</section>`
 }
 function context(){
 let {net,international,jobless,completions}=feeds
@@ -306,7 +346,7 @@ k=[5,4,3,4][g];size=h+1
 function body(){
 if(C.error||!C.data)return `<section>${C.error?'Market files could not be validated. '+btn('Retry','retry()'):'Loading Calgary data…'}</section>`
 
-return [()=>diagnosis()+`<div class="pair">${graph()+scores()}</div>`+context(),trends,()=>compare()+mls()+districts()+`<details><summary>Neighbourhood research watchlists</summary>${C.renderWatchlist()}</details>`+(document.querySelector('#view')?C.renderCommunities().split('<div class="ci-panel"><strong>District')[0]:''),rental,()=>wider()+popCard(municipal.find(x=>x[0]==='4806016')),()=>context()+outlook(),()=>diagnosis()+context()+mls()+districts()+C.renderScanner(),sources][page]()
+return [()=>diagnosis()+`<div class="pair">${graph()+scores()}</div>`+context(),trends,()=>compare()+`<section><h3>New homes · Calgary metro</h3><p>CMHC monthly totals across surveyed home types. These figures exclude resales. Open each measure for dates and annual changes.</p>${card('unabsorbed')}${card('absorbed')}</section>`+mls()+districts()+`<details><summary>Neighbourhood research watchlists</summary>${C.renderWatchlist()}</details>`+(document.querySelector('#view')?C.renderCommunities().split('<div class="ci-panel"><strong>District')[0]:''),rental,()=>wider()+popCard(municipal.find(x=>x[0]==='4806016')),()=>context()+outlook(),()=>diagnosis()+context()+mls()+districts()+C.renderScanner(),sources][page]()
 }
 V.intelligence=()=>{
 setTimeout(()=>{if(!$('.title'))return;if(!C.data&&!C.error&&!C.loading)C.refresh();else if($('.plot'))C.plot();else if($('#ci-map'))C.loadGeo();auto()},0)

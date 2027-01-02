@@ -5,7 +5,7 @@ import fs from 'node:fs'
 const read=f=>fs.readFileSync('public/'+f,'utf8')
 test('Calgary refresh, strategies, missing feeds and metro separation', async()=>{
  let file=JSON.parse(read('data/calgary-updates.json')),offline=false,html
- const ctx={V:{},NAV:[],setTimeout(){},setInterval(){},location:{hash:''},addEventListener(){},localStorage:{},AbortSignal,document:{addEventListener(){},querySelector(s){return s.endsWith('.strategy')?{close(){}}:null}},render(){html=ctx.V.intelligence()},fetch:async url=>{if(offline)throw Error();return {ok:true,json:()=>url.includes('places')||url.includes('assessed')?JSON.parse(read(url.slice(1))):url.includes('homes')?{ddf:{publicEnabled:false,credentialsPresent:false}}:url.includes('updates')?structuredClone(file):url.includes('boc')?{fiveYearPosted:{value:5}}:{items:[]}}}}
+ const ctx={URL,V:{},NAV:[],setTimeout(){},setInterval(){},location:{hash:''},addEventListener(){},localStorage:{},AbortSignal,document:{addEventListener(){},querySelector(s){return s.endsWith('.strategy')?{close(){}}:null}},render(){html=ctx.V.intelligence()},fetch:async url=>{if(offline)throw Error();return {ok:true,json:()=>url.includes('places')||url.includes('assessed')?JSON.parse(read(url.slice(1))):url.includes('homes')?{ddf:{publicEnabled:false,credentialsPresent:false}}:url.includes('updates')?structuredClone(file):url.includes('boc')?{fiveYearPosted:{value:5}}:{items:[]}}}}
  ctx.window=ctx
  for(let f of ['calgary-intelligence.js','market.js'])vm.runInNewContext(read(f),ctx)
  let c=ctx.EquityClimbIntel
@@ -13,6 +13,10 @@ test('Calgary refresh, strategies, missing feeds and metro separation', async()=
  await c.update(true)
  c.nav(2)
  assert.match(html,/712,000/);assert.match(html,/736,000/);assert.match(html,/DDF® disconnected/)
+ assert.match(html,/brentwood\/real-estate/);assert.match(html,/Completed homes still available/)
+ const add=value=>c.addAsk(0,{listing:{value:"https://example.org/test"},ask:{value}})
+ add("500,000");add("450000");assert.match(html,/-10.00% since first save/);assert.equal(JSON.parse(ctx.localStorage.ecCalgaryAsks1).length,1)
+ c.dropAsk(0);assert.ok(!html.includes("example.org/test"))
  c.category('single');assert.match(html,/936,000/)
  c.category('condo');assert.match(html,/297,000/)
  c.province('35');assert.match(html,/Toronto/);assert.ok(!html.includes('Airdrie'))
