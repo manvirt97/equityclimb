@@ -101,5 +101,21 @@ def housing():
 housing()
 for k,v in data.items():
     if v['updated']>today.isoformat():v['updated']=today.isoformat()
+def headlines():
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    query='https://news.google.com/rss/search?q=Calgary%20(housing%20OR%20mortgage%20OR%20rent%20OR%20migration%20OR%20employment)%20when:21d&hl=en-CA&gl=CA&ceid=CA:en'
+    items=[]
+    for item in ET.fromstring(fetch(query)).findall('./channel/item'):
+        title=item.findtext('title','')
+        url=item.findtext('link','')
+        if 'calgary' not in title.lower() or not url.startswith('https://news.google.com/'):continue
+        published=parsedate_to_datetime(item.findtext('pubDate')).isoformat()
+        items.append(dict(title=title,source=item.findtext('source','Google News'),date=published,link=url))
+    items.sort(key=lambda a:a['date'],reverse=True)
+    if items:put('news',dict(period=items[0]['date'][:10],items=items[:8]))
+try:headlines()
+except Exception as e:print('News unavailable',type(e).__name__)
+
 if not data:raise RuntimeError("No validated sources")
 path.write_text(json.dumps(data,indent=2,sort_keys=True,allow_nan=False)+"\n")
