@@ -1,0 +1,28 @@
+name: Calgary data
+on:
+  schedule:
+    - cron: '27 13,22 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/calgary.py', '.github/workflows/calgary-data.yml']
+permissions:
+  contents: write
+concurrency: calgary-data
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: which pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - run: python3 scripts/calgary.py
+      - name: Publish validated changes
+        run: |
+          git add public/data/calgary-updates.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh official Calgary indicators'
+            git push origin HEAD:main
+          fi
